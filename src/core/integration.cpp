@@ -19,9 +19,9 @@ namespace integration {
 
 namespace {
 
-const char* kBuiltInChrome = "banekiajgcomjfnjkbpknfpgkdgfidjd";
-const char* kBuiltInEdge = "ikafbphbbbilcadhbohghjjcdaghjhdi";
-const char* kBuiltInFirefoxSlug = "ddm-dedsec-download-manager";
+const char* kBuiltInChrome = "";
+const char* kBuiltInEdge = "";
+const char* kBuiltInFirefoxSlug = "faylium-download-manager";
 
 std::mutex g_mu;
 std::string g_chrome = kBuiltInChrome, g_edge = kBuiltInEdge, g_ffSlug = kBuiltInFirefoxSlug;
@@ -79,7 +79,7 @@ void loadCached() {
     if (readFile(cacheFile(), d) && readFile(cacheFile() + ".sig", s)) applyStores(d, s);
 }
 
-void offerExternal(const std::wstring& root, const std::string& id, const char* updateUrl) {
+void // offerExternal(const std::wstring& root, const std::string& id, const char* updateUrl) {
     if (id.empty()) return;
     setValue(root + W(id), L"update_url", updateUrl);
 }
@@ -206,20 +206,20 @@ void watchHandLoadedAddons() {
 }
 
 void registerHost() {
-    std::string host = joinPath(exeDir(), "ddmhost.exe");
+    std::string host = joinPath(exeDir(), "fayliumhost.exe");
     if (!fileExists(host)) return;
     std::string dir = joinPath(dataDir(), "browser");
     makeDirs(dir);
     Json origins = Json::array();
     for (auto& id : allowedExtensionIds()) if (!id.empty()) origins.push("chrome-extension://" + id + "/");
     Json c = Json::object();
-    c["name"] = kHostName; c["description"] = "DDM — DedSec Download Manager"; c["path"] = host; c["type"] = "stdio"; c["allowed_origins"] = origins;
+    c["name"] = kHostName; c["description"] = "Faylium Download Manager"; c["path"] = host; c["type"] = "stdio"; c["allowed_origins"] = origins;
     std::string chromeJson = joinPath(dir, std::string(kHostName) + ".json");
     writeFileAtomic(chromeJson, c.dump(true));
     Json f = Json::object();
     Json exts = Json::array();
     exts.push(kFirefoxId);
-    f["name"] = kHostName; f["description"] = "DDM — DedSec Download Manager"; f["path"] = host; f["type"] = "stdio"; f["allowed_extensions"] = exts;
+    f["name"] = kHostName; f["description"] = "Faylium Download Manager"; f["path"] = host; f["type"] = "stdio"; f["allowed_extensions"] = exts;
     std::string ffJson = joinPath(dir, std::string(kHostName) + ".firefox.json");
     writeFileAtomic(ffJson, f.dump(true));
     for (auto k : kChromiumKeys) setDefault(std::wstring(k) + W(kHostName), chromeJson);
@@ -227,11 +227,11 @@ void registerHost() {
     // Chrome / Edge show "New extension added — DDM" on their next start (like IDM's extension arrives).
     const char* chromeUpd = "https://clients2.google.com/service/update2/crx";
     const char* edgeUpd = "https://edge.microsoft.com/extensionwebstorebase/v1/crx";
-    offerExternal(L"Software\\Google\\Chrome\\Extensions\\", chromeStoreId(), chromeUpd);
-    offerExternal(L"Software\\Microsoft\\Edge\\Extensions\\", edgeStoreId(), edgeUpd);
-    offerExternal(L"Software\\BraveSoftware\\Brave-Browser\\Extensions\\", chromeStoreId(), chromeUpd);
-    offerExternal(L"Software\\Vivaldi\\Extensions\\", chromeStoreId(), chromeUpd);
-    std::string xpi = joinPath(joinPath(exeDir(), "extension"), "ddm-firefox.xpi");
+    // offerExternal(L"Software\\Google\\Chrome\\Extensions\\", chromeStoreId(), chromeUpd);
+    // offerExternal(L"Software\\Microsoft\\Edge\\Extensions\\", edgeStoreId(), edgeUpd);
+    // offerExternal(L"Software\\BraveSoftware\\Brave-Browser\\Extensions\\", chromeStoreId(), chromeUpd);
+    // offerExternal(L"Software\\Vivaldi\\Extensions\\", chromeStoreId(), chromeUpd);
+    std::string xpi = joinPath(joinPath(exeDir(), "extension"), "faylium-firefox.xpi");
     if (fileExists(xpi)) setValue(L"Software\\Mozilla\\Firefox\\Extensions", W(kFirefoxId).c_str(), xpi);
 }
 
@@ -242,13 +242,13 @@ void unregisterAll() {
     deleteTree(L"Software\\Microsoft\\Edge\\Extensions\\" + W(edgeStoreId()));
     deleteTree(L"Software\\BraveSoftware\\Brave-Browser\\Extensions\\" + W(chromeStoreId()));
     deleteTree(L"Software\\Vivaldi\\Extensions\\" + W(chromeStoreId()));
-    deleteTree(L"Software\\Classes\\DDM.Magnet");
-    deleteTree(L"Software\\DedSec\\DDM\\Capabilities");
-    { HKEY r; if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\RegisteredApplications", 0, KEY_SET_VALUE, &r) == ERROR_SUCCESS) { RegDeleteValueW(r, L"DDM"); RegCloseKey(r); } }
+    deleteTree(L"Software\\Classes\\Faylium.Magnet");
+    deleteTree(L"Software\\FaysalHosen\\Faylium\\Capabilities");
+    { HKEY r; if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\RegisteredApplications", 0, KEY_SET_VALUE, &r) == ERROR_SUCCESS) { RegDeleteValueW(r, L"Faylium"); RegCloseKey(r); } }
     {   // magnet: back to nobody, but only if it's still DDM's
         HKEY c; wchar_t v[1024] = {}; DWORD n = sizeof v;
         if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\Classes\\magnet\\shell\\open\\command", 0, KEY_READ, &c) == ERROR_SUCCESS) {
-            bool ours = RegQueryValueExW(c, nullptr, nullptr, nullptr, reinterpret_cast<BYTE*>(v), &n) == ERROR_SUCCESS && lower(U(v)).find("ddm.exe") != std::string::npos;
+            bool ours = RegQueryValueExW(c, nullptr, nullptr, nullptr, reinterpret_cast<BYTE*>(v), &n) == ERROR_SUCCESS && lower(U(v)).find("faylium.exe") != std::string::npos;
             RegCloseKey(c);
             if (ours) deleteTree(L"Software\\Classes\\magnet");
         }
@@ -262,13 +262,13 @@ void setStartWithWindows(bool on) {
     HKEY k;
     if (RegCreateKeyExW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Run", 0, nullptr, 0, KEY_SET_VALUE, nullptr, &k, nullptr) != ERROR_SUCCESS) return;
     if (on) {
-        std::wstring v = L"\"" + W(joinPath(exeDir(), "DDM.exe")) + L"\" /tray";
-        RegSetValueExW(k, L"DDM", 0, REG_SZ, reinterpret_cast<const BYTE*>(v.c_str()), static_cast<DWORD>((v.size() + 1) * 2));
-    } else RegDeleteValueW(k, L"DDM");
+        std::wstring v = L"\"" + W(joinPath(exeDir(), "Faylium.exe")) + L"\" /tray";
+        RegSetValueExW(k, L"Faylium", 0, REG_SZ, reinterpret_cast<const BYTE*>(v.c_str()), static_cast<DWORD>((v.size() + 1) * 2));
+    } else RegDeleteValueW(k, L"Faylium");
     RegCloseKey(k);
 }
 
-void refreshStoreConfig() {
+void refreshStoreConfig() { return;
     loadCached();
     std::string stamp = std::to_string(nowMs() / 3600000);
     RequestInfo r;
@@ -310,17 +310,17 @@ std::vector<std::string> otherDownloaders() {
 }
 
 void claimMagnetLinks() {
-    std::string exe = joinPath(exeDir(), "DDM.exe");
+    std::string exe = joinPath(exeDir(), "Faylium.exe");
     std::string cmd = "\"" + exe + "\" \"%1\"";
     // DDM's own link type, listed in Windows' Default apps
-    setDefault(L"Software\\Classes\\DDM.Magnet", "URL:Magnet link");
-    setValue(L"Software\\Classes\\DDM.Magnet", L"URL Protocol", "");
-    setDefault(L"Software\\Classes\\DDM.Magnet\\DefaultIcon", "\"" + exe + "\",0");
-    setDefault(L"Software\\Classes\\DDM.Magnet\\shell\\open\\command", cmd);
-    setValue(L"Software\\DedSec\\DDM\\Capabilities", L"ApplicationName", "DDM — DedSec Download Manager");
-    setValue(L"Software\\DedSec\\DDM\\Capabilities", L"ApplicationDescription", "Downloads files, videos and torrents");
-    setValue(L"Software\\DedSec\\DDM\\Capabilities\\URLAssociations", L"magnet", "DDM.Magnet");
-    setValue(L"Software\\RegisteredApplications", L"DDM", "Software\\DedSec\\DDM\\Capabilities");
+    setDefault(L"Software\\Classes\\Faylium.Magnet", "URL:Magnet link");
+    setValue(L"Software\\Classes\\Faylium.Magnet", L"URL Protocol", "");
+    setDefault(L"Software\\Classes\\Faylium.Magnet\\DefaultIcon", "\"" + exe + "\",0");
+    setDefault(L"Software\\Classes\\Faylium.Magnet\\shell\\open\\command", cmd);
+    setValue(L"Software\\FaysalHosen\\Faylium\\Capabilities", L"ApplicationName", "Faylium Download Manager");
+    setValue(L"Software\\FaysalHosen\\Faylium\\Capabilities", L"ApplicationDescription", "Downloads files, videos and torrents");
+    setValue(L"Software\\FaysalHosen\\Faylium\\Capabilities\\URLAssociations", L"magnet", "Faylium.Magnet");
+    setValue(L"Software\\RegisteredApplications", L"Faylium", "Software\\FaysalHosen\\Faylium\\Capabilities");
     // magnet: itself (used when Windows has no choice of its own saved for it)
     setDefault(L"Software\\Classes\\magnet", "URL:Magnet link");
     setValue(L"Software\\Classes\\magnet", L"URL Protocol", "");
@@ -362,7 +362,7 @@ bool addonInstalled(const std::string& key) {
             for (auto& id : ids) if (!id.empty() && dirExists(joinPath(ext, id))) return true;
             // unpacked or from elsewhere: the profile's own list of extensions mentions DDM's native helper
             std::string prefs;
-            if (readFile(joinPath(joinPath(userData, prof), "Secure Preferences"), prefs) && prefs.find("\"name\":\"DDM") != std::string::npos) return true;
+            if (readFile(joinPath(joinPath(userData, prof), "Secure Preferences"), prefs) && prefs.find("\"name\":\"Faylium") != std::string::npos) return true;
         }
         return false;
     };

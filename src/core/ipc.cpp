@@ -53,9 +53,9 @@ bool trustedServer(HANDLE p) {
     CloseHandle(pr);
     if (!ok) return false;
     std::string server = lower(U(img));
-    if (baseName(server) != "ddm.exe") return false;
+    if (baseName(server) != "faylium.exe") return false;
     // the browser helper only talks to the DDM installed beside it
-    if (moduleName() == "ddmhost.exe" && dirName(server) != moduleDir()) return false;
+    if (moduleName() == "fayliumhost.exe" && dirName(server) != moduleDir()) return false;
     return true;
 }
 
@@ -79,7 +79,7 @@ std::wstring ipcPipeName() {
     GetUserNameW(user, &n);
     DWORD session = 0;
     ProcessIdToSessionId(GetCurrentProcessId(), &session);
-    return L"\\\\.\\pipe\\DDM.Native." + std::to_wstring(session) + L"." + std::wstring(user);
+    return L"\\\\.\\pipe\\Faylium.Native." + std::to_wstring(session) + L"." + std::wstring(user);
 }
 
 void ipcServe(std::function<Json(const Json&)> handler) {
@@ -126,7 +126,7 @@ bool ipcSend(const Json& request, Json& reply, int timeoutMs) {
     if (!WaitNamedPipeW(name.c_str(), static_cast<DWORD>(timeoutMs))) return false;
     HANDLE p = CreateFileW(name.c_str(), GENERIC_READ | GENERIC_WRITE, 0, nullptr, OPEN_EXISTING, 0, nullptr);
     if (p == INVALID_HANDLE_VALUE) return false;
-    if (!trustedServer(p)) { CloseHandle(p); logLine("ipc: the pipe isn't served by DDM - nothing sent"); return false; }
+    if (!trustedServer(p)) { CloseHandle(p); logLine("ipc: the pipe isn't served by Faylium - nothing sent"); return false; }
     DWORD mode = PIPE_READMODE_MESSAGE;
     SetNamedPipeHandleState(p, &mode, nullptr, nullptr);
     std::string out = request.dump();

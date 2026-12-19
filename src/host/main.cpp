@@ -25,7 +25,7 @@ static void writeFrame(const std::string& s) {
 }
 
 static void startDdm() {
-    std::wstring exe = W(joinPath(exeDir(), "DDM.exe"));
+    std::wstring exe = W(joinPath(exeDir(), "Faylium.exe"));
     std::wstring cmd = L"\"" + exe + L"\" /tray";
     STARTUPINFOW si{sizeof si};
     PROCESS_INFORMATION pi{};
@@ -44,7 +44,7 @@ static Json forward(const Json& msg) {
     for (int i = 0; i < 40; i++) { Sleep(250); if (ipcSend(msg, reply, 1500)) return reply; }
     Json err = Json::object();
     err["ok"] = false;
-    err["error"] = "DDM isn't running";
+    err["error"] = "Faylium isn't running";
     return err;
 }
 

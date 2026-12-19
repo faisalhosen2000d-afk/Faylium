@@ -1,14 +1,14 @@
 {
   "manifest_version": 2,
-  "name": "DDM — DedSec Download Manager",
-  "short_name": "DDM",
-  "version": "4.0.11",
-  "description": "Sends downloads and videos to DDM for Windows: 32 connections, resume, safety checks, a Download this video button.",
-  "author": "DedSec Cyber Security Research Institute",
-  "homepage_url": "https://dedseec.com",
+  "name": "Faylium Download Manager",
+  "short_name": "Faylium",
+  "version": "1.0.0",
+  "description": "Sends downloads and videos to Faylium for Windows: 32 connections, resume, safety checks, a Download this video button.",
+  "author": "Faysal Hosen",
+  "homepage_url": "https://github.com/faisalhosen2000d-afk/Faylium",
   "browser_specific_settings": {
     "gecko": {
-      "id": "ddm@dedseec.com",
+      "id": "faylium@faysal.dev",
       "strict_min_version": "142.0",
       "data_collection_permissions": {
         "required": [
@@ -58,7 +58,7 @@
     }
   ],
   "browser_action": {
-    "default_title": "DDM — click to turn it off on this tab",
+    "default_title": "Faylium — click to turn it off on this tab",
     "default_icon": {
       "16": "icon16.png",
       "32": "icon32.png",

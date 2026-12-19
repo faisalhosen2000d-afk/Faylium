@@ -397,7 +397,7 @@ bool MainWindow::create() {
     ht = std::min(ht, static_cast<int>(wa.bottom - wa.top));
     int x = s.winX >= 0 ? s.winX : (wa.left + (wa.right - wa.left - w) / 2);
     int y = s.winY >= 0 ? s.winY : (wa.top + (wa.bottom - wa.top - ht) / 2);
-    if (!Wnd::create(L"DDMMain", "DedSec Download Manager", WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN, 0, x, y, w, ht, nullptr)) return false;
+    if (!Wnd::create(L"DDMMain", "Faylium Download Manager", WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN, 0, x, y, w, ht, nullptr)) return false;
     styleWindow(h);
 
     menu.create(h);
@@ -647,7 +647,7 @@ void MainWindow::addTray() {
     tray.uFlags = NIF_ICON | NIF_MESSAGE | NIF_TIP;
     tray.uCallbackMessage = App::WM_TRAY;
     tray.hIcon = makeTrayIcon(-1, false);
-    wcscpy_s(tray.szTip, L"DedSec Download Manager");
+    wcscpy_s(tray.szTip, L"Faylium Download Manager");
     trayAdded = Shell_NotifyIconW(NIM_ADD, &tray) != 0;
 }
 
@@ -680,7 +680,7 @@ void MainWindow::updateTray() {
     if (run == 1 && one) {
         tip = one->fileName + "\n" + (one->total > 0 ? std::to_string(static_cast<int>(one->progress() * 100)) + "% · " : "") + formatKBps(one->speed) + (one->eta >= 0 ? " · " + formatDuration(one->eta) + " left" : "");
     } else if (run > 1) tip = "DDM — " + std::to_string(run) + " downloading · " + formatKBps(speed);
-    else tip = "DedSec Download Manager";
+    else tip = "Faylium Download Manager";
     std::wstring wt = W(i18n::tr(tip));
     if (run > 1) {   // like IDM: each download with its percentage, as many as the tip holds
         std::vector<const Task*> on;
@@ -1570,7 +1570,7 @@ LRESULT MainWindow::proc(UINT m, WPARAM w, LPARAM l) {
             if (!path->empty() && (*path)[0] == '!') { askBox(h, "Update", "The update couldn't be downloaded: " + path->substr(1), {"OK"}, 0); return 0; }
             auto u = update::check(false);
             std::string what = u.version.empty() ? "A new DDM" : "DDM " + u.version;
-            if (askBox(IsWindowVisible(h) ? h : nullptr, "Update ready", what + " is downloaded and checked (signed by DedSec).\n\nInstall it now? DDM closes for a few seconds and starts again by itself; unfinished downloads continue where they were." + (u.notes.empty() ? std::string() : "\n\nWhat's new:\n" + u.notes), {"Install now", "Later"}, 0) == 0) {
+            if (askBox(IsWindowVisible(h) ? h : nullptr, "Update ready", what + " is downloaded and checked (signed by Faysal Hosen).\n\nInstall it now? Faylium closes for a few seconds and starts again by itself; unfinished downloads continue where they were." + (u.notes.empty() ? std::string() : "\n\nWhat's new:\n" + u.notes), {"Install now", "Later"}, 0) == 0) {
                 // quietly: the installer replaces DDM and starts it again
                 if (reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L"open", W(*path).c_str(), L"/S", nullptr, SW_SHOWNORMAL)) > 32) App::get().quit();
                 else askBox(h, "Update", "The installer couldn't be started. Run it yourself: " + *path, {"OK"}, 0);

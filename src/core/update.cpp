@@ -141,7 +141,7 @@ std::string downloadSetup(const std::string& url, std::function<void(int64_t, in
     LONG trust = verifyTrust(path);
     bool intact = trust == ERROR_SUCCESS || trust == CERT_E_UNTRUSTEDROOT || trust == CERT_E_CHAINING;   // a self-signed publisher is fine when it's the same one
     bool ok = !mine.empty() ? (intact && theirs == mine) : (!sha.empty() || trust == ERROR_SUCCESS);
-    if (!ok) { DeleteFileW(W(path).c_str()); error = "The downloaded installer isn't signed by DedSec. It wasn't run: download DDM from its official page instead."; logLine("update: installer signature rejected"); return ""; }
+    if (!ok) { DeleteFileW(W(path).c_str()); error = "The downloaded installer isn't signed by Faysal Hosen. It wasn't run: download Faylium from its official page instead."; logLine("update: installer signature rejected"); return ""; }
     return path;
 }
 

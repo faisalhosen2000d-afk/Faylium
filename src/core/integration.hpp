@@ -7,9 +7,9 @@
 namespace ddm {
 namespace integration {
 
-const char* const kHostName = "com.dedseec.ddm";
-const char* const kFirefoxId = "ddm@dedseec.com";
-const char* const kChromiumId = "kjfgjaeahlebagpibnmcppihinbbgfec";   // unpacked extension (fixed by its manifest key)
+const char* const kHostName = "com.faysal.faylium";
+const char* const kFirefoxId = "faylium@faysal.dev";
+const char* const kChromiumId = "";   // unpacked extension (fixed by its manifest key)
 
 void registerHost();          // every start: writes the helper manifests + registry entries
 void unregisterAll();         // uninstall

@@ -31,7 +31,7 @@ m = open(os.path.join(d, 'manifest.json'), 'rb').read()
 j = json.loads(m); j.pop('key', None)
 store = json.dumps(j, indent=2, ensure_ascii=False).encode('utf-8')
 mans = sorted({hashlib.sha256(m).hexdigest(), hashlib.sha256(store).hexdigest()})
-h = ['// Made by build.sh from out/extension/chromium: the SHA-256 of each file of DDM\'s own browser add-on.', '#pragma once', 'namespace ddm { namespace addonfiles {',
+h = ['// Made by build.sh from out/extension/chromium: the SHA-256 of each file of Faylium\'s own browser add-on.', '#pragma once', 'namespace ddm { namespace addonfiles {',
      'static const char* const kFiles[][2] = {' + ', '.join('{"%s", "%s"}' % (k, v) for k, v in files.items()) + '};',
      'static const char* const kManifests[] = {' + ', '.join('"%s"' % x for x in mans) + '};', '} }', '']
 text = '\n'.join(h)
@@ -55,8 +55,8 @@ case "$1" in
        # which country an address is in, worked out on this PC (tools/make_geoip.py)
        [ -f res/geoip.bin ] && echo 'GEOIPDB RCDATA "geoip.bin"'; } > res/helpres.rc
      i686-w64-mingw32-windres -I res res/ddm.rc -O coff -o obj/ddm_res.o
-     $CXX $CORE $UI obj/ddm_res.o -o $OUT/DDM.exe $LDFLAGS $LIBS -mwindows -municode
-     $CXX $CFLAGS src/host/main.cpp obj/src_common_json.o obj/src_common_util.o obj/src_core_ipc.o -o $OUT/ddmhost.exe $LDFLAGS -lshell32 -lole32 -luuid -ladvapi32 -mconsole -municode
+     $CXX $CORE $UI obj/ddm_res.o -o $OUT/Faylium.exe $LDFLAGS $LIBS -mwindows -municode
+     $CXX $CFLAGS src/host/main.cpp obj/src_common_json.o obj/src_common_util.o obj/src_core_ipc.o -o $OUT/fayliumhost.exe $LDFLAGS -lshell32 -lole32 -luuid -ladvapi32 -mconsole -municode
      # the joiner for video + sound and MP3s (FFmpeg, LGPL build: see third_party/bin/ffmpeg-build.txt), installed next to DDM.exe
      cp third_party/bin/ffmpeg.exe $OUT/ffmpeg.exe ;;
 esac

@@ -115,7 +115,7 @@ void paint(HWND h, HDC dc, RECT rc) {
     RECT lg{S(16), S(16), S(16) + S(26), S(16) + S(26)};
     logo(dc, lg);
     RECT t1{lg.right + S(12), S(12), rc.right - S(16), S(32)};
-    text(dc, "DedSec Download Manager", t1, P.text, fontBold(), DT_LEFT | DT_SINGLELINE | DT_VCENTER);
+    text(dc, "Faylium Download Manager", t1, P.text, fontBold(), DT_LEFT | DT_SINGLELINE | DT_VCENTER);
     RECT t2{lg.right + S(12), S(32), rc.right - S(16), S(50)};
     std::string sum = g_running ? std::to_string(g_running) + " downloading · " + formatKBps(glidedSpeed("*tray*", g_speed))
                     : g_rows.empty() ? "Nothing is downloading" : "Nothing is downloading right now";

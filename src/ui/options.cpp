@@ -48,16 +48,16 @@ public:
         source.create(h, "Source code on GitHub", BtnStyle::Normal, "open");
         licenceB.create(h, "The licence (GPL-3.0)", BtnStyle::Normal, "document");
         updates.create(h, "Check for updates", BtnStyle::Subtle, "refresh");
-        site.create(h, "dedseec.com", BtnStyle::Subtle, "open");
+        site.create(h, "github.com/faisalhosen2000d-afk/Faylium", BtnStyle::Subtle, "open");
         privacy.create(h, "Privacy policy", BtnStyle::Subtle, "document");
         contact.create(h, "Contact us", BtnStyle::Subtle, "info");
         closeBtn.onClick = [this] { close(0); };
-        source.onClick = [] { ShellExecuteW(nullptr, L"open", L"https://github.com/officialdedsec/ddm", nullptr, nullptr, SW_SHOWNORMAL); };
-        licenceB.onClick = [] { ShellExecuteW(nullptr, L"open", L"https://github.com/officialdedsec/ddm/blob/main/LICENSE", nullptr, nullptr, SW_SHOWNORMAL); };
+        source.onClick = [] { ShellExecuteW(nullptr, L"open", L"https://github.com/faisalhosen2000d-afk/Faylium", nullptr, nullptr, SW_SHOWNORMAL); };
+        licenceB.onClick = [] { ShellExecuteW(nullptr, L"open", L"https://github.com/faisalhosen2000d-afk/Faylium/blob/main/LICENSE", nullptr, nullptr, SW_SHOWNORMAL); };
         updates.onClick = [this] { App::get().checkUpdatesNow(h); };
-        site.onClick = [] { ShellExecuteW(nullptr, L"open", L"https://dedseec.com", nullptr, nullptr, SW_SHOWNORMAL); };
-        privacy.onClick = [] { ShellExecuteW(nullptr, L"open", L"https://dedseec.com/privacy", nullptr, nullptr, SW_SHOWNORMAL); };
-        contact.onClick = [] { ShellExecuteW(nullptr, L"open", L"https://dedseec.com/contact", nullptr, nullptr, SW_SHOWNORMAL); };
+        site.onClick = [] { ShellExecuteW(nullptr, L"open", L"https://github.com/faisalhosen2000d-afk/Faylium", nullptr, nullptr, SW_SHOWNORMAL); };
+        privacy.onClick = [] { ShellExecuteW(nullptr, L"open", L"https://github.com/faisalhosen2000d-afk/Faylium", nullptr, nullptr, SW_SHOWNORMAL); };
+        contact.onClick = [] { ShellExecuteW(nullptr, L"open", L"https://github.com/faisalhosen2000d-afk/Faylium/issues", nullptr, nullptr, SW_SHOWNORMAL); };
         layout();
     }
     void paintBackground(HDC dc, RECT r) override {
@@ -65,11 +65,11 @@ public:
         RECT lg{S(24), S(24), S(24) + S(64), S(24) + S(64)};
         logo(dc, lg);
         RECT t1{S(104), S(24), r.right - S(20), S(52)};
-        text(dc, "DedSec Download Manager", t1, P.text, fontBig());
+        text(dc, "Faylium Download Manager", t1, P.text, fontBig());
         RECT t2{S(104), S(54), r.right - S(20), S(76)};
         text(dc, "Version " DDM_VERSION " · for Windows 7, 8, 10 and 11", t2, P.muted, fontUI());
         RECT t3{S(104), S(76), r.right - S(20), S(98)};
-        text(dc, "by DedSec Cyber Security Research Institute · admin@dedseec.com", t3, P.muted, fontUI());
+        text(dc, "by Faysal Hosen · faylium@faysal.dev", t3, P.muted, fontUI());
         RECT box{S(20), S(112), r.right - S(20), S(168)};
         fillRound(dc, box, Sf(8), P.tile);
         RECT l1{box.left + S(14), box.top + S(8), box.right - S(14), box.top + S(28)};

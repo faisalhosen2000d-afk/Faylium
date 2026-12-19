@@ -5,12 +5,12 @@
  *   see the qualities DDM found and pick one. Nothing opens by itself.
  * - The toolbar icon turns DDM off for one tab (black icon with a red X) and back on.
  * - Right-click: Download with DDM (link, picture, video, anything under the pointer), selected links, all links, all pictures.
- * Talks to DDM through native messaging (host "com.dedseec.ddm").
+ * Talks to DDM through native messaging (host "com.faysal.faylium").
  */
 'use strict';
 
 const api = typeof browser !== 'undefined' ? browser : chrome;
-const HOST = 'com.dedseec.ddm';
+const HOST = 'com.faysal.faylium';
 const IS_FIREFOX = typeof browser !== 'undefined' && navigator.userAgent.includes('Firefox');
 const action = api.action || api.browserAction;
 

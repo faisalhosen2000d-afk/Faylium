@@ -1,4 +1,4 @@
-; DDM - DedSec Download Manager 4.0 setup (per user, no administrator needed). Windows 7, 8, 8.1, 10 and 11.
+; Faylium Download Manager 4.0 setup (per user, no administrator needed). Windows 7, 8, 8.1, 10 and 11.
 Unicode true
 SetCompressor /SOLID lzma
 !include "MUI2.nsh"
@@ -6,17 +6,17 @@ SetCompressor /SOLID lzma
 !include "WinVer.nsh"
 
 !define APP "DDM"
-!define FULL "DDM - DedSec Download Manager"
+!define FULL "Faylium Download Manager"
 !ifndef VER
   !define VER "4.5.6"
 !endif
-!define ORG "DedSec Cyber Security Research Institute"
+!define ORG "Faysal Hosen"
 !define UNINST "Software\Microsoft\Windows\CurrentVersion\Uninstall\DDM"
 
 Name "${FULL}"
 OutFile "..\out\DDM-Setup-${VER}.exe"
 InstallDir "$LOCALAPPDATA\Programs\DDM"
-InstallDirRegKey HKCU "Software\DedSec\DDM" "InstallDir"
+InstallDirRegKey HKCU "Software\FaysalHosen\Faylium" "InstallDir"
 RequestExecutionLevel user
 ManifestDPIAware true
 BrandingText "${ORG}"
@@ -32,11 +32,11 @@ VIAddVersionKey "LegalCopyright" "© 2026 ${ORG}"
 !define MUI_UNICON "..\res\ddm.ico"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "Welcome to DDM ${VER}"
-!define MUI_WELCOMEPAGE_TEXT "DDM — DedSec Download Manager: fast downloads with up to 32 connections, videos from the sites you watch, torrents and MEGA, with a check of every link and file for your safety.$\r$\n$\r$\nDDM starts with Windows in the tray and uses very little memory. After setup, it shows you how to add it to your browsers.$\r$\n$\r$\nClick Next to continue."
-!define MUI_FINISHPAGE_RUN "$INSTDIR\DDM.exe"
+!define MUI_WELCOMEPAGE_TEXT "Faylium Download Manager: fast downloads with up to 32 connections, videos from the sites you watch, torrents and MEGA, with a check of every link and file for your safety.$\r$\n$\r$\nDDM starts with Windows in the tray and uses very little memory. After setup, it shows you how to add it to your browsers.$\r$\n$\r$\nClick Next to continue."
+!define MUI_FINISHPAGE_RUN "$INSTDIR\Faylium.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "Start DDM"
-!define MUI_FINISHPAGE_LINK "dedseec.com"
-!define MUI_FINISHPAGE_LINK_LOCATION "https://dedseec.com"
+!define MUI_FINISHPAGE_LINK "github.com/faisalhosen2000d-afk/Faylium"
+!define MUI_FINISHPAGE_LINK_LOCATION "https://github.com/faisalhosen2000d-afk/Faylium"
 
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_DIRECTORY
@@ -56,7 +56,7 @@ FunctionEnd
 ; an update started by DDM runs quietly (/S): DDM starts again by itself afterwards
 Function .onInstSuccess
   IfSilent 0 +2
-    Exec '"$INSTDIR\DDM.exe"'
+    Exec '"$INSTDIR\Faylium.exe"'
 FunctionEnd
 
 Section "DDM" SecMain
@@ -89,8 +89,8 @@ Section "DDM" SecMain
   ${EndIf}
   SetOutPath "$INSTDIR"
   ; files of DDM 3.x that 4.0 doesn't use (its old signature would stop the new DDM.exe from starting)
-  Delete "$INSTDIR\DDM.exe.sig"
-  Delete "$INSTDIR\DDM.exe.config"
+  Delete "$INSTDIR\Faylium.exe.sig"
+  Delete "$INSTDIR\Faylium.exe.config"
   Delete "$INSTDIR\DDMHost.exe.config"
   Delete "$INSTDIR\engine.dll"
   Delete "$INSTDIR\README.md"
@@ -113,36 +113,36 @@ Section "DDM" SecMain
   SetOutPath "$INSTDIR"
   WriteUninstaller "$INSTDIR\Uninstall DDM.exe"
 
-  CreateShortCut "$SMPROGRAMS\DDM - DedSec Download Manager.lnk" "$INSTDIR\DDM.exe" "" "$INSTDIR\DDM.exe" 0
-  CreateShortCut "$DESKTOP\DDM.lnk" "$INSTDIR\DDM.exe" "" "$INSTDIR\DDM.exe" 0
+  CreateShortCut "$SMPROGRAMS\Faylium Download Manager.lnk" "$INSTDIR\Faylium.exe" "" "$INSTDIR\Faylium.exe" 0
+  CreateShortCut "$DESKTOP\DDM.lnk" "$INSTDIR\Faylium.exe" "" "$INSTDIR\Faylium.exe" 0
   ; starts with Windows, quietly in the tray (Options → General → Start DDM with Windows turns it off)
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "DDM" '"$INSTDIR\DDM.exe" /tray'
-  WriteRegStr HKCU "Software\DedSec\DDM" "InstallDir" "$INSTDIR"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "DDM" '"$INSTDIR\Faylium.exe" /tray'
+  WriteRegStr HKCU "Software\FaysalHosen\Faylium" "InstallDir" "$INSTDIR"
   ; .torrent files can open in DDM (Explorer's "Open with")
   WriteRegStr HKCU "Software\Classes\DDM.torrent" "" "Torrent file"
-  WriteRegStr HKCU "Software\Classes\DDM.torrent\DefaultIcon" "" "$INSTDIR\DDM.exe,0"
-  WriteRegStr HKCU "Software\Classes\DDM.torrent\shell\open\command" "" '"$INSTDIR\DDM.exe" "%1"'
+  WriteRegStr HKCU "Software\Classes\DDM.torrent\DefaultIcon" "" "$INSTDIR\Faylium.exe,0"
+  WriteRegStr HKCU "Software\Classes\DDM.torrent\shell\open\command" "" '"$INSTDIR\Faylium.exe" "%1"'
   WriteRegStr HKCU "Software\Classes\.torrent\OpenWithProgids" "DDM.torrent" ""
-  WriteRegStr HKCU "Software\DedSec\DDM\Capabilities\FileAssociations" ".torrent" "DDM.torrent"
-  WriteRegStr HKCU "Software\DedSec\DDM\Capabilities" "ApplicationName" "DDM — DedSec Download Manager"
-  WriteRegStr HKCU "Software\DedSec\DDM\Capabilities" "ApplicationDescription" "Downloads files, videos and torrents"
-  WriteRegStr HKCU "Software\RegisteredApplications" "DDM" "Software\DedSec\DDM\Capabilities"
+  WriteRegStr HKCU "Software\FaysalHosen\Faylium\Capabilities\FileAssociations" ".torrent" "DDM.torrent"
+  WriteRegStr HKCU "Software\FaysalHosen\Faylium\Capabilities" "ApplicationName" "Faylium Download Manager"
+  WriteRegStr HKCU "Software\FaysalHosen\Faylium\Capabilities" "ApplicationDescription" "Downloads files, videos and torrents"
+  WriteRegStr HKCU "Software\RegisteredApplications" "DDM" "Software\FaysalHosen\Faylium\Capabilities"
   ; magnet links: only when no other program has them (DDM asks once if another download manager is on the PC)
   ReadRegStr $0 HKCU "Software\Classes\magnet\shell\open\command" ""
   ${If} $0 == ""
     WriteRegStr HKCU "Software\Classes\magnet" "" "URL:Magnet link"
     WriteRegStr HKCU "Software\Classes\magnet" "URL Protocol" ""
-    WriteRegStr HKCU "Software\Classes\magnet\DefaultIcon" "" '"$INSTDIR\DDM.exe",0'
-    WriteRegStr HKCU "Software\Classes\magnet\shell\open\command" "" '"$INSTDIR\DDM.exe" "%1"'
+    WriteRegStr HKCU "Software\Classes\magnet\DefaultIcon" "" '"$INSTDIR\Faylium.exe",0'
+    WriteRegStr HKCU "Software\Classes\magnet\shell\open\command" "" '"$INSTDIR\Faylium.exe" "%1"'
   ${EndIf}
 
   WriteRegStr HKCU "${UNINST}" "DisplayName" "${FULL}"
   WriteRegStr HKCU "${UNINST}" "DisplayVersion" "${VER}"
   WriteRegStr HKCU "${UNINST}" "Publisher" "${ORG}"
-  WriteRegStr HKCU "${UNINST}" "URLInfoAbout" "https://dedseec.com"
-  WriteRegStr HKCU "${UNINST}" "HelpLink" "https://dedseec.com/contact"
-  WriteRegStr HKCU "${UNINST}" "Contact" "admin@dedseec.com"
-  WriteRegStr HKCU "${UNINST}" "DisplayIcon" "$INSTDIR\DDM.exe,0"
+  WriteRegStr HKCU "${UNINST}" "URLInfoAbout" "https://github.com/faisalhosen2000d-afk/Faylium"
+  WriteRegStr HKCU "${UNINST}" "HelpLink" "https://github.com/faisalhosen2000d-afk/Faylium/issues"
+  WriteRegStr HKCU "${UNINST}" "Contact" "admin@github.com/faisalhosen2000d-afk/Faylium"
+  WriteRegStr HKCU "${UNINST}" "DisplayIcon" "$INSTDIR\Faylium.exe,0"
   WriteRegStr HKCU "${UNINST}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${UNINST}" "UninstallString" '"$INSTDIR\Uninstall DDM.exe"'
   WriteRegStr HKCU "${UNINST}" "QuietUninstallString" '"$INSTDIR\Uninstall DDM.exe" /S'
@@ -152,7 +152,7 @@ Section "DDM" SecMain
 SectionEnd
 
 Function un.onInit
-  MessageBox MB_YESNO|MB_ICONEXCLAMATION "This removes DDM - DedSec Download Manager from your PC.$\r$\n$\r$\nDownloads that are still running stop. DDM is taken out of your browsers (its helper and add-on offers), of starting with Windows and of magnet links.$\r$\n$\r$\nNext you choose what else to remove. Continue?" /SD IDYES IDYES +2
+  MessageBox MB_YESNO|MB_ICONEXCLAMATION "This removes Faylium Download Manager from your PC.$\r$\n$\r$\nDownloads that are still running stop. DDM is taken out of your browsers (its helper and add-on offers), of starting with Windows and of magnet links.$\r$\n$\r$\nNext you choose what else to remove. Continue?" /SD IDYES IDYES +2
     Abort
 FunctionEnd
 
@@ -162,27 +162,27 @@ Section "Uninstall"
   Sleep 800
   ; 1. what DDM downloaded (only when you say so; to the Recycle Bin, so it can still be restored)
   MessageBox MB_YESNO|MB_ICONEXCLAMATION|MB_DEFBUTTON2 "Also remove the files you downloaded with DDM?$\r$\n$\r$\nEvery file in DDM's download list (and what unfinished downloads had received) is moved to the Recycle Bin. Choose No to keep your files." /SD IDNO IDNO keepfiles
-    nsExec::Exec '"$INSTDIR\DDM.exe" /purge-downloads'
+    nsExec::Exec '"$INSTDIR\Faylium.exe" /purge-downloads'
   keepfiles:
   ; 2. the browser helper, the add-on offers, magnet links and start with Windows
-  nsExec::Exec '"$INSTDIR\DDM.exe" /unregister'
+  nsExec::Exec '"$INSTDIR\Faylium.exe" /unregister'
   DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "DDM"
   DeleteRegKey HKCU "Software\Classes\DDM.torrent"
   DeleteRegKey HKCU "Software\Classes\DDM.Magnet"
   DeleteRegValue HKCU "Software\Classes\.torrent\OpenWithProgids" "DDM.torrent"
   ReadRegStr $0 HKCU "Software\Classes\magnet\shell\open\command" ""
-  ${If} $0 == '"$INSTDIR\DDM.exe" "%1"'
+  ${If} $0 == '"$INSTDIR\Faylium.exe" "%1"'
     DeleteRegKey HKCU "Software\Classes\magnet"
   ${EndIf}
   DeleteRegValue HKCU "Software\RegisteredApplications" "DDM"
   DeleteRegKey HKCU "${UNINST}"
-  DeleteRegKey HKCU "Software\DedSec\DDM"
-  DeleteRegKey /ifempty HKCU "Software\DedSec"
-  Delete "$SMPROGRAMS\DDM - DedSec Download Manager.lnk"
+  DeleteRegKey HKCU "Software\FaysalHosen\Faylium"
+  DeleteRegKey /ifempty HKCU "Software\FaysalHosen"
+  Delete "$SMPROGRAMS\Faylium Download Manager.lnk"
   Delete "$DESKTOP\DDM.lnk"
-  Delete "$INSTDIR\DDM.exe"
-  Delete "$INSTDIR\DDM.exe.sig"
-  Delete "$INSTDIR\ddmhost.exe"
+  Delete "$INSTDIR\Faylium.exe"
+  Delete "$INSTDIR\Faylium.exe.sig"
+  Delete "$INSTDIR\fayliumhost.exe"
   Delete "$INSTDIR\ffmpeg.exe"
   Delete "$INSTDIR\sites.json"
   Delete "$INSTDIR\sites.json.sig"
