@@ -15,7 +15,84 @@ jobs:
       - name: Install build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y mingw-w64 g++-mingw-w64-i686 gcc-mingw-w64-i686 python3 nsis zip
+          sudo apt-get install -y g++-mingw-w64-i686 gcc-mingw-w64-i686 mingw-w64-tools python3 zip nsis cmake ninja-build curl tar perl
+
+      - name: Cache compiled third_party libraries
+        id: cache-deps
+        uses: actions/cache@v4
+        with:
+          path: |
+            third_party/prefix
+            third_party/boost
+          key: mingw32-deps-v1
+
+      - name: Build third_party static libraries
+        if: steps.cache-deps.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          PREFIX="$(pwd)/third_party/prefix"
+          TC="$(pwd)/third_party/mingw32.cmake"
+          mkdir -p "$PREFIX" /tmp/deps
+          cd /tmp/deps
+
+          echo "=== 1. Mbed TLS 3.6.2 ==="
+          curl -fsSL https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.2/mbedtls-3.6.2.tar.bz2 | tar -xj
+          cmake -S mbedtls-3.6.2 -B build-mbedtls -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE="$TC" \
+            -DCMAKE_INSTALL_PREFIX="$PREFIX" \
+            -DENABLE_PROGRAMS=OFF -DENABLE_TESTING=OFF
+          cmake --build build-mbedtls --target install
+
+          echo "=== 2. curl 8.11.1 ==="
+          curl -fsSL https://curl.se/download/curl-8.11.1.tar.gz | tar -xz
+          cmake -S curl-8.11.1 -B build-curl -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE="$TC" \
+            -DCMAKE_INSTALL_PREFIX="$PREFIX" \
+            -DCMAKE_PREFIX_PATH="$PREFIX" \
+            -DBUILD_SHARED_LIBS=OFF -DBUILD_CURL_EXE=OFF \
+            -DCURL_USE_MBEDTLS=ON -DCURL_USE_SCHANNEL=OFF \
+            -DCURL_USE_LIBPSL=OFF -DUSE_LIBIDN2=OFF \
+            -DCURL_ZLIB=OFF -DCURL_BROTLI=OFF -DCURL_ZSTD=OFF \
+            -DUSE_NGHTTP2=OFF -DCURL_USE_LIBSSH2=OFF \
+            -DCURL_TARGET_WINDOWS_VERSION=0x0601
+          cmake --build build-curl --target install
+
+          echo "=== 3. OpenSSL 3.4.0 ==="
+          curl -fsSL https://github.com/openssl/openssl/releases/download/openssl-3.4.0/openssl-3.4.0.tar.gz | tar -xz
+          cd openssl-3.4.0
+          ./Configure mingw no-shared no-tests no-apps \
+            --cross-compile-prefix=i686-w64-mingw32- \
+            --prefix="$PREFIX" --libdir=lib \
+            -D_WIN32_WINNT=0x0601
+          make -j$(nproc)
+          make install_sw
+          cd /tmp/deps
+
+          echo "=== 4. Boost 1.86.0 (headers) ==="
+          curl -fsSL https://archives.boost.io/release/1.86.0/source/boost_1_86_0.tar.gz | tar -xz
+          mkdir -p "$GITHUB_WORKSPACE/third_party/boost"
+          cp -r boost_1_86_0/boost "$GITHUB_WORKSPACE/third_party/boost/"
+
+          echo "=== 5. libtorrent 2.0.10 ==="
+          curl -fsSL https://github.com/arvidn/libtorrent/releases/download/v2.0.10/libtorrent-rasterbar-2.0.10.tar.gz | tar -xz
+          cmake -S libtorrent-rasterbar-2.0.10 -B build-lt -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE="$TC" \
+            -DCMAKE_INSTALL_PREFIX="$PREFIX" \
+            -DCMAKE_PREFIX_PATH="$PREFIX" \
+            -DBUILD_SHARED_LIBS=OFF -Dstatic_runtime=ON \
+            -Ddeprecated-functions=OFF \
+            -DBOOST_ROOT="$GITHUB_WORKSPACE/third_party/boost" \
+            -DCMAKE_CXX_FLAGS="-D_WIN32_WINNT=0x0601 -I$GITHUB_WORKSPACE/third_party/boost"
+          cmake --build build-lt --target install
+
+          echo "=== 6. miniz 3.0.2 ==="
+          curl -fsSL https://github.com/richgel999/miniz/archive/refs/tags/3.0.2.tar.gz | tar -xz
+          cmake -S miniz-3.0.2 -B build-miniz -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE="$TC" \
+            -DCMAKE_INSTALL_PREFIX="$PREFIX" \
+            -DBUILD_SHARED_LIBS=OFF \
+            -DBUILD_EXAMPLES=OFF -DBUILD_TESTS=OFF
+          cmake --build build-miniz --target install
 
       - name: Run build.sh
         run: |
@@ -29,5 +106,4 @@ jobs:
           name: Faylium-Windows
           path: |
             out/*
-            dist/*
-          if-no-files-found: warn
+          if-no-files-found: error

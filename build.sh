@@ -58,5 +58,5 @@ case "$1" in
      $CXX $CORE $UI obj/ddm_res.o -o $OUT/Faylium.exe $LDFLAGS $LIBS -mwindows -municode
      $CXX $CFLAGS src/host/main.cpp obj/src_common_json.o obj/src_common_util.o obj/src_core_ipc.o -o $OUT/fayliumhost.exe $LDFLAGS -lshell32 -lole32 -luuid -ladvapi32 -mconsole -municode
      # the joiner for video + sound and MP3s (FFmpeg, LGPL build: see third_party/bin/ffmpeg-build.txt), installed next to DDM.exe
-     cp third_party/bin/ffmpeg.exe $OUT/ffmpeg.exe ;;
+     [ -f third_party/bin/ffmpeg.exe ] && cp third_party/bin/ffmpeg.exe $OUT/ffmpeg.exe || echo "ffmpeg.exe not found, skipping" ;;
 esac
