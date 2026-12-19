@@ -1,4 +1,4 @@
-# DDM: every text the program shows (made by tools/i18n_extract.py). {1}, {2}: changing parts.
+﻿# Faylium: every text the program shows (made by tools/i18n_extract.py). {1}, {2}: changing parts.
 !Couldn't move the file (is it open in another program?).
 %zu downloads
 1 MB
@@ -28,21 +28,21 @@ A download fails
 A download finishes
 A download window's – button
 A link shortener hides where the file really comes from.
-A new DDM
-A new DDM is available
-A part of DDM is missing (ffmpeg.exe). Reinstall DDM.
+A new Faylium
+A new Faylium is available
+A part of Faylium is missing (ffmpeg.exe). Reinstall Faylium.
 A piece of the video couldn't be decrypted.
 A piece of the video is missing.
 A program over an unencrypted link (http): it could be changed on the way.
 A self-extracting archive (a program with a ZIP inside).
 A small window with Open and Open folder.
 A smaller copy (longest side 1920 px) of a JPEG, PNG, BMP or GIF
-About DDM
+About Faylium
 Accept-Encoding: identity
 Access denied — the link may have expired. Use Refresh download link.
 Activate
 Add .torrent files put in this folder
-Add DDM to your browser
+Add Faylium to your browser
 Add URL
 Add URL…
 Add category
@@ -100,7 +100,7 @@ BZip2 compression
 Back
 Back up every
 Back up now and open the folder
-Back up the download list automatically (encrypted .ddm — only DDM can open it)
+Back up the download list automatically (encrypted .ddm — only Faylium can open it)
 Backups
 Bad Request
 Balanced
@@ -113,11 +113,11 @@ Best quality
 BitTorrent v1 (works in every program)
 BitTorrent v2 only
 Blocklists (*.dat;*.p2p;*.txt)|*.dat;*.p2p;*.txt|All files|*.*
-Brand-new sites, look-alike names (micros0ft…), sites spreading malware, programs disguised as pictures or documents. The result shows as a coloured button in Download File Info and in the download window's Security tab. Nothing about your downloads is sent anywhere: DDM only asks a public registry when a site was registered.
+Brand-new sites, look-alike names (micros0ft…), sites spreading malware, programs disguised as pictures or documents. The result shows as a coloured button in Download File Info and in the download window's Security tab. Nothing about your downloads is sent anywhere: Faylium only asks a public registry when a site was registered.
 BraveSoftware\\Brave-Browser\\User Data
 Brought back
 Browser
-Browser can't reach DDM?
+Browser can't reach Faylium?
 Browser integration…
 Browsers on this PC
 Browse…
@@ -141,7 +141,7 @@ Check files again
 Check for updates
 Check now
 Check the files for changes every
-Check the limit again on DDM startup
+Check the limit again on Faylium startup
 Check your PC's date
 Checking
 Checking files…
@@ -200,7 +200,7 @@ Connections, all torrents together
 Contact us
 Contents
 Continue trial
-Continue unfinished downloads when DDM starts
+Continue unfinished downloads when Faylium starts
 Convert to MP3
 Converting to MP3
 Converting to MP3…
@@ -257,28 +257,28 @@ Ctrl+P
 Ctrl+V
 Current password
 Cut a part of a video or song (no quality loss)
-DDM Help
-DDM can remove metadata from pictures (JPEG, PNG, WebP), video, audio and Office documents (Word, Excel, PowerPoint, OpenDocument).
-DDM can remove metadata from pictures (JPEG, PNG, WebP), video, audio and Office documents.
-DDM catches downloads first
-DDM checks every few hours and downloads new videos by itself, in the quality you chose.
-DDM couldn't read that file.
-DDM couldn't read the file.
-DDM couldn't rewrite this document.
-DDM couldn't save the clean file.
-DDM couldn't save the sound.
-DDM couldn't start its player on this PC.
-DDM is activated
-DDM is expired
-DDM is locked
-DDM list (*.ddm;*.json)|*.ddm;*.json|All files|*.*
-DDM list, encrypted (*.ddm)|*.ddm|DDM list, plain (*.json)|*.json
-DDM needs to be activated (open DDM).
-DDM settings (*.json)|*.json
-DDM settings (*.json)|*.json|All files|*.*
-DDM — DedSec Download Manager
-DDM's data folder
-DDM's files were changed. Reinstall DDM to fix this. DDM stays locked until then.
+Faylium Help
+Faylium can remove metadata from pictures (JPEG, PNG, WebP), video, audio and Office documents (Word, Excel, PowerPoint, OpenDocument).
+Faylium can remove metadata from pictures (JPEG, PNG, WebP), video, audio and Office documents.
+Faylium catches downloads first
+Faylium checks every few hours and downloads new videos by itself, in the quality you chose.
+Faylium couldn't read that file.
+Faylium couldn't read the file.
+Faylium couldn't rewrite this document.
+Faylium couldn't save the clean file.
+Faylium couldn't save the sound.
+Faylium couldn't start its player on this PC.
+Faylium is activated
+Faylium is expired
+Faylium is locked
+Faylium list (*.ddm;*.json)|*.ddm;*.json|All files|*.*
+Faylium list, encrypted (*.ddm)|*.ddm|Faylium list, plain (*.json)|*.json
+Faylium needs to be activated (open Faylium).
+Faylium settings (*.json)|*.json
+Faylium settings (*.json)|*.json|All files|*.*
+Faylium — DedSec Download Manager
+Faylium's data folder
+Faylium's files were changed. Reinstall Faylium to fix this. Faylium stays locked until then.
 DHT network (find peers without trackers; needed for most magnet links)
 DOESN'T match
 Daily
@@ -379,7 +379,7 @@ Enter
 Enter another key
 Enter licence key
 Enter licence key…
-Enter the licence key you received after buying DDM.
+Enter the licence key you received after buying Faylium.
 Enter the proxy's address, or choose another proxy setting.
 Enter your password.
 Epic Games
@@ -390,8 +390,8 @@ Every downloaded file
 Every link
 Everything runs on your PC: files are never uploaded.
 Exit
-Exit DDM
-Exit DDM when done
+Exit Faylium
+Exit Faylium when done
 Export
 Export settings
 Export the list
@@ -418,7 +418,7 @@ File types…
 Files
 Files are sorted into category folders inside it (Compressed, Documents, Music, Programs, Video, Torrents).
 Files in the queue
-Files in the vault are encrypted (AES-256) and hidden. Only DDM can open them, and only with your password — no other program or Windows user can see them. There's no way to recover the files if you forget the password.
+Files in the vault are encrypted (AES-256) and hidden. Only Faylium can open them, and only with your password — no other program or Windows user can see them. There's no way to recover the files if you forget the password.
 Files named like cracks, key generators and activators are a favourite hiding place for malware.
 File…
 Find
@@ -483,7 +483,7 @@ IP blocklist file (.dat / .p2p)
 ISO disc image
 ISO disc image (Joliet)
 ISO disc image (UDF)
-Identify DDM as
+Identify Faylium as
 Import
 Import a list
 Import settings
@@ -559,7 +559,7 @@ MEGA didn't give a download address. Try again later.
 MEGA didn't give the file size. Try again later.
 MEGA file
 MEGA has taken this file down.
-MEGA is temporarily unavailable. DDM will try again.
+MEGA is temporarily unavailable. Faylium will try again.
 MEGA keeps refusing the download. Press Resume to try again later.
 MEGA refused access to this link.
 MEGA says this link is invalid. Copy the whole link again.
@@ -693,7 +693,7 @@ Only this download slows down; your other downloads keep their speed.
 Only web pages (http / https) can be saved as PDF.
 Only web pages can be saved as PDF.
 Open
-Open DDM
+Open Faylium
 Open anyway
 Open folder
 Open it
@@ -757,7 +757,7 @@ Pictures|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif;*.tiff|All files|*.*
 Piece size
 Pieces
 Play
-Play in DDM
+Play in Faylium
 Play in your browser
 Play it
 Play sounds
@@ -808,8 +808,8 @@ Referer:
 Refining the edges…
 Refresh download link
 Refresh download link…
-Register DDM
-Register DDM…
+Register Faylium
+Register Faylium…
 Remember this path
 Remove
 Remove all finished downloads from the list? The files stay on your PC.
@@ -850,7 +850,7 @@ Resume all
 Resume: no
 Resume: yes
 Retry automatically when the connection drops
-Right-click any page in your browser and choose "Download all links with DDM" to pick files from it.
+Right-click any page in your browser and choose "Download all links with Faylium" to pick files from it.
 Run test
 SOCKS5 proxy
 Safari on a Mac
@@ -937,7 +937,7 @@ Sleep now
 Smaller audio
 Smaller audio…
 Smallest
-Some internet providers allow only a certain amount of data per period. DDM pauses downloads when the limit is reached and continues them when it allows.
+Some internet providers allow only a certain amount of data per period. Faylium pauses downloads when the limit is reached and continues them when it allows.
 Sort into category folders (Video, Music, Documents…)
 Sound
 Sound only
@@ -953,16 +953,16 @@ Speed limiter
 Speed now
 Speed test
 Start
-Start DDM with Windows (in the tray)
+Start Faylium with Windows (in the tray)
 Start Download
 Start and length in seconds (for example 0:12 4)
 Start counting from zero?
 Start download at
-Start download on DDM startup
+Start download on Faylium startup
 Start now
 Start queue
-Start sharing it in DDM when it's made
-Start the torrent (or share it) first; DDM then checks every piece on the disk.
+Start sharing it in Faylium when it's made
+Start the torrent (or share it) first; Faylium then checks every piece on the disk.
 Start the torrent to see its trackers working.
 Start the torrent to see who it's connected to.
 Starting…
@@ -1002,23 +1002,23 @@ Testing…
 That doesn't look like a checksum. It should be 8, 32, 40, 64, 96 or 128 letters and digits (0-9, a-f).
 That file can't be used.
 That file isn't in the vault any more.
-That isn't a link or a file DDM can open.
+That isn't a link or a file Faylium can open.
 That list is old: click the button again.
 The .torrent file couldn't be downloaded.
 The .torrent file couldn't be saved.
 The DASH manifest couldn't be read.
 The DASH manifest has no content.
-The DASH manifest has nothing DDM can save (it may be protected).
+The DASH manifest has nothing Faylium can save (it may be protected).
 The RAR archive is damaged.
 The ZIP's table of contents is damaged.
 The ZIP64 table of contents is damaged.
 The antivirus Windows uses
 The antivirus finds a threat
 The background remover couldn't finish.
-The background remover is missing from this copy of DDM. Reinstall DDM.
+The background remover is missing from this copy of Faylium. Reinstall Faylium.
 The background remover's file is damaged.
 The browser couldn't print this page.
-The close button (X) keeps DDM running in the tray
+The close button (X) keeps Faylium running in the tray
 The connection closed early.
 The connection to the video's server was lost.
 The connection was lost.
@@ -1035,7 +1035,7 @@ The download was interrupted.
 The downloaded data goes to the Recycle Bin and the download starts again from 0%.
 The downloaded files go to the Recycle Bin. The torrent stays in the list, paused at 0%: start it to download again.
 The downloaded installer doesn't match the update information. It wasn't run.
-The downloaded installer isn't signed by DedSec. It wasn't run: download DDM from its official page instead.
+The downloaded installer isn't signed by DedSec. It wasn't run: download Faylium from its official page instead.
 The end must come after the start.
 The file arrived damaged (MEGA's integrity check failed). Delete it and download it again.
 The file changed on the server — start it again.
@@ -1064,7 +1064,7 @@ The port must be a number from 1024 to 65535.
 The private vault is locked
 The same file under different names: see them and free up space
 The same password again
-The scan runs in the background right after a file is saved, before you open it. A file with a threat is marked in red in the list and you get a message; if your antivirus removes it, DDM tells you.
+The scan runs in the background right after a file is saved, before you open it. A file with a threat is marked in red in the list and you get a message; if your antivirus removes it, Faylium tells you.
 The selected category only
 The server didn't publish one
 The server keeps sending different data for the same file. Restart it from the beginning.
@@ -1080,7 +1080,7 @@ The stream has nothing to download.
 The stream lists no qualities.
 The subject cut out on a transparent background (PNG), worked out on your PC: nothing is uploaded
 The test server couldn't be reached. Check your internet connection.
-The torrent engine couldn't start (another program may be using its network port). Restart DDM and try again.
+The torrent engine couldn't start (another program may be using its network port). Restart Faylium and try again.
 The torrent engine couldn't start (see the log).
 The torrent engine couldn't start.
 The torrent stopped unexpectedly. Press Resume to continue.
@@ -1097,7 +1097,7 @@ The vault is locked.
 The video and sound couldn't be joined.
 The video couldn't be found on its page any more.
 The video couldn't be put together.
-The video joiner is missing. Reinstall DDM.
+The video joiner is missing. Reinstall Faylium.
 The video's address expired. Open the video's page again (Refresh download link).
 The web page from which this file was obtained:
 There are no files in that folder.
@@ -1106,8 +1106,8 @@ This 7z archive is incomplete or damaged.
 This 7z archive keeps its list in a way X-Ray can't read. Download the whole file instead.
 This 7z archive's list is damaged.
 This CAB file is damaged.
-This DDM list file couldn't be opened.
-This DDM list file is corrupt, was changed, or isn't from DDM.
+This Faylium list file couldn't be opened.
+This Faylium list file is corrupt, was changed, or isn't from Faylium.
 This MEGA folder is empty.
 This MEGA link has no key (the part after #). Ask for the full link, including the key.
 This MEGA link isn't complete. Copy the whole link again.
@@ -1121,15 +1121,15 @@ This WAV file is damaged.
 This YouTube address isn't one video.
 This document is damaged (it isn't a valid Office file).
 This doesn't look like a user agent. It's one line of plain characters (no line breaks), up to 512, with a name and a version, for example:\n\nMozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
-This file isn't a DDM download list.
+This file isn't a Faylium download list.
 This file isn't in the shared folder any more.
 This file isn't on MEGA any more (removed, or the link is wrong).
 This is a folder link, not a file.
 This is a live stream that only plays in the site's player.
 This is one of YouTube's endless mixes, not a playlist.
 This isn't a DASH manifest.
-This isn't a DDM list file.
-This isn't a DDM settings file.
+This isn't a Faylium list file.
+This isn't a Faylium settings file.
 This isn't a GZ file.
 This isn't a WAV sound file.
 This isn't a Windows program.
@@ -1142,7 +1142,7 @@ This item isn't in the shared folder any more.
 This key isn't valid on this PC. Check that you copied the whole key, and that it was made for this Installation ID.
 This kind of download isn't supported.
 This link opens a web page, not a file.
-This list has no videos DDM can download (they may be private or members-only).
+This list has no videos Faylium can download (they may be private or members-only).
 This live stream hasn't started yet.
 This magnet link isn't valid.
 This needs a processor with SSE2 (any PC from the last 20 years).
@@ -1157,7 +1157,7 @@ This torrent file is too big.
 This torrent's file list isn't known yet: it arrives once the torrent starts and finds other people sharing it.
 This vault file is damaged.
 This vault file was changed or damaged; it can't be opened.
-This video has no address DDM can read.
+This video has no address Faylium can read.
 This video has no subtitles in any language.
 This video is age-restricted: YouTube wants you to be signed in.
 This video is for the channel's members only.
@@ -1185,7 +1185,7 @@ Torrent details…
 Torrent files (*.torrent)|*.torrent
 Torrents
 Torrents at the same time
-Torrents don't use a download link: DDM finds other people sharing the file by itself.
+Torrents don't use a download link: Faylium finds other people sharing the file by itself.
 Tracker
 Tracker addresses to add, one per line
 Trackers
@@ -1201,7 +1201,7 @@ Trying
 Tuesday
 Turn it on, then scan the code with your phone's camera.\n\nOnly someone with the code (or its link) can get in: the link holds a secret key. It works on your home network only; nothing goes through the internet.
 Turn off computer when done
-Turned off in DDM (Options → Browser).
+Turned off in Faylium (Options → Browser).
 Type
 Type tracker addresses (like udp://tracker.example.org:1337/announce), one per line.
 Type:
@@ -1217,12 +1217,12 @@ Unsubscribe
 Untick all
 Up
 Update
-Update DDM by itself (new versions install quietly when nothing is downloading)
+Update Faylium by itself (new versions install quietly when nothing is downloading)
 Update now
 Update ready
 Upload limit (KB/s, 0 = none)
 Upload limit (KB/s, 0 = unlimited)
-Use DDM first
+Use Faylium first
 Use Windows' proxy settings
 Use all network connections together (Wi-Fi + Ethernet + hotspot)
 Use at least 4 characters.
@@ -1255,8 +1255,8 @@ Web pages
 Web seeds (optional: web addresses that have the same files)
 Website
 Wednesday
-What DDM found out about this link and file
-What DDM noted while working (useful if something goes wrong)
+What Faylium found out about this link and file
+What Faylium noted while working (useful if something goes wrong)
 What to scan
 When a proxy is set (Connection), peers go through it too
 When done
@@ -1277,7 +1277,7 @@ Windows program
 Windows shortcut
 Windows' media player parts aren't on this PC (Windows N needs Microsoft's Media Feature Pack). Use Play in your browser.
 Windows' sound
-With the add-on, DDM catches downloads and shows "Download this video" on videos. It takes one click in the browser's store.
+With the add-on, Faylium catches downloads and shows "Download this video" on videos. It takes one click in the browser's store.
 Worked out when it finishes
 Working…
 Write it like 0:12 4 (start, then length).
@@ -1306,19 +1306,19 @@ YouTube asked to confirm this isn't a bot. Make sure you're signed in to YouTube
 YouTube couldn't be read.
 YouTube couldn't be read. Try again in a moment.
 YouTube didn't give plain streams for this video.
-YouTube didn't give this live stream to DDM. Try again when it has ended.
+YouTube didn't give this live stream to Faylium. Try again when it has ended.
 YouTube didn't give this video.
 YouTube says this list doesn't exist.
 YouTube's answer couldn't be read.
 YouTube's page couldn't be read (it may be private).
 YouTube's stream couldn't be read.
-Your 30-day trial has ended. Enter your licence key to unlock every feature, or buy a licence on the DDM website — it unlocks instantly. DDM can't be used until it's activated.
-Your DDM licence expires today
-Your DDM licence has ended. Renew it (or buy a new one) on the DDM website, then enter the new key. DDM is locked until a valid licence is entered.
-Your PC's date and time are set earlier than the last time DDM was used. Set the correct date and time (or connect to the internet), then click Try again.
+Your 30-day trial has ended. Enter your licence key to unlock every feature, or buy a licence on the Faylium website — it unlocks instantly. Faylium can't be used until it's activated.
+Your Faylium licence expires today
+Your Faylium licence has ended. Renew it (or buy a new one) on the Faylium website, then enter the new key. Faylium is locked until a valid licence is entered.
+Your PC's date and time are set earlier than the last time Faylium was used. Set the correct date and time (or connect to the internet), then click Try again.
 Your download list
 Your key is tied to this PC: send the Installation ID with your purchase (admin@dedseec.com).
-Your licence ends soon. Renew it to keep DDM working — once it expires, DDM is locked until a new licence key is entered.
+Your licence ends soon. Renew it to keep Faylium working — once it expires, Faylium is locked until a new licence key is entered.
 Your own user agent
 Your own…
 ZIP archive
@@ -1461,23 +1461,23 @@ Couldn't start {1}.
 Couldn't write the file (error {1}).
 Couldn't write to {1}.
 Cutting {1}
-DDM can't create the folder {1}.
-DDM can't use the folder {1}.
-DDM checks this list every few hours and downloads its new videos by itself ({1}).\n\nTools → Subscriptions shows and stops your subscriptions.
-DDM checks {1} every few hours and downloads its new videos by itself ({2}).\n\nTools → Subscriptions shows and stops your subscriptions.
-DDM couldn't read {1}.
-DDM couldn't save the PDF in {1}.
-DDM doesn't know which page this file came from. Open that page in your browser and click the file's download link: DDM recognises it as this download and carries on from {1}.
-DDM downloaded {1} MB in the last {2} hours. Downloads continue when the limit allows.
-DDM found signs that this file could harm your PC:\n\n{1}\nDownload it only if you trust where it comes from.
-DDM licence expires in {1} day
-DDM licence expires in {1} days
-DDM now takes downloads from your browsers and opens magnet links.\n\nOne more step: browsers let only one add-on take a download. In each browser, turn off the add-on of {1} so it doesn't take the file before DDM (DDM can open the browser's add-ons page for you).
-DDM opened the page this file came from in your browser. Click the download link for this file there (sign in or solve the check if the site asks). DDM recognises it as this download, takes the new link and carries on from {1}: nothing already downloaded is lost.
-DDM trial — {1} day left
-DDM trial — {1} days left
-DDM {1}
-DDM — {1} downloading · {2}
+Faylium can't create the folder {1}.
+Faylium can't use the folder {1}.
+Faylium checks this list every few hours and downloads its new videos by itself ({1}).\n\nTools → Subscriptions shows and stops your subscriptions.
+Faylium checks {1} every few hours and downloads its new videos by itself ({2}).\n\nTools → Subscriptions shows and stops your subscriptions.
+Faylium couldn't read {1}.
+Faylium couldn't save the PDF in {1}.
+Faylium doesn't know which page this file came from. Open that page in your browser and click the file's download link: Faylium recognises it as this download and carries on from {1}.
+Faylium downloaded {1} MB in the last {2} hours. Downloads continue when the limit allows.
+Faylium found signs that this file could harm your PC:\n\n{1}\nDownload it only if you trust where it comes from.
+Faylium licence expires in {1} day
+Faylium licence expires in {1} days
+Faylium now takes downloads from your browsers and opens magnet links.\n\nOne more step: browsers let only one add-on take a download. In each browser, turn off the add-on of {1} so it doesn't take the file before Faylium (Faylium can open the browser's add-ons page for you).
+Faylium opened the page this file came from in your browser. Click the download link for this file there (sign in or solve the check if the site asks). Faylium recognises it as this download, takes the new link and carries on from {1}: nothing already downloaded is lost.
+Faylium trial — {1} day left
+Faylium trial — {1} days left
+Faylium {1}
+Faylium — {1} downloading · {2}
 Damaged: its {1} checksum doesn't match. Redownload it.
 Delete the category {1}?\n\nIts downloads and files stay where they are; they're listed in the built-in categories again.
 Delete the queue "{1}"? Its downloads stay in the list.
@@ -1488,7 +1488,7 @@ Down {1} · Up {2}
 Download {1}
 Download {1} file ({2})
 Download {1} files ({2})
-Download {1} items? DDM runs a few at a time (Options → Connection → Downloads at the same time).
+Download {1} items? Faylium runs a few at a time (Options → Connection → Downloads at the same time).
 Download {1} videos
 Downloading {1}%
 Error — {1}
@@ -1510,10 +1510,10 @@ It's named .{1} but it's really a script program.
 It's named .{1} but it's really an Office document or installer.
 Keep {1}
 Licensed to {1} · lifetime
-Licensed to {1}. {2} Thank you for buying DDM.
-MEGA error {1}. DDM will try again.
+Licensed to {1}. {2} Thank you for buying Faylium.
+MEGA error {1}. Faylium will try again.
 MEGA is busy (error {1}).
-Made {1} — DDM is sharing it (Torrents → Seeding).
+Made {1} — Faylium is sharing it (Torrents → Seeding).
 Made {1}.
 Making {1} smaller
 Moved to {1}
@@ -1557,7 +1557,7 @@ Same as Windows ({1})
 Saved {1} (transparent background) in {2} s.
 Saved {1} ({2}).
 Saved {1}: {2} → {3}.
-Scan the code with your phone's camera (the phone must be on the same Wi-Fi), or open this link on it:\n\n{1}\n\nAdd links, pause, resume, stop or remove downloads and watch their progress.\n\nIf Windows asks whether DDM may use your network, allow private networks.
+Scan the code with your phone's camera (the phone must be on the same Wi-Fi), or open this link on it:\n\n{1}\n\nAdd links, pause, resume, stop or remove downloads and watch their progress.\n\nIf Windows asks whether Faylium may use your network, allow private networks.
 Scanned by {1}: no threats found.
 Scanning with {1}…
 Scheduled · {1}%
@@ -1573,7 +1573,7 @@ Testing with {1} connection…
 The .torrent file couldn't be downloaded (the server answered {1}).
 The blocklist file isn't there: {1}
 The checksum the website shows for {1} (MD5, SHA-1, SHA-256, SHA-512 or CRC-32). Leave it empty to just see the file's SHA-256
-The clean copy is saved as {1} (the original is in use, so DDM left it).
+The clean copy is saved as {1} (the original is in use, so Faylium left it).
 The clean copy is saved as {1}.
 The file isn't in {1} any more (moved or deleted).
 The folder to watch isn't there: {1}
@@ -1583,7 +1583,7 @@ The part to keep, from-to (for example 1:20-2:45). The file is {1} long
 The player stopped ({1}). Use Play in your browser.
 The server answered {1} (the link may have expired).
 The server answered {1}.
-The server had a problem ({1}). DDM will retry.
+The server had a problem ({1}). Faylium will retry.
 The server published {1} {2}
 The server refused the download ({1}).
 The site answered {1}.
@@ -1602,7 +1602,7 @@ The update couldn't be downloaded: {1}
 The update server replied {1}.
 The video's server answered {1}.
 There was no metadata in {1}.
-This archive is packed in a way DDM can't unpack ({1}). Open it with an archive program.
+This archive is packed in a way Faylium can't unpack ({1}). Open it with an archive program.
 This file couldn't be converted: {1}
 This file is damaged or isn't really a .{1} file.
 This isn't {1}'s own site, though it has its name ({2}).
@@ -1619,7 +1619,7 @@ Video {1}
 Working · {1}
 Working… {1}%
 X-Ray looks inside archives (ZIP, RAR, 7z, TAR, CAB), disc images (ISO), torrents and programs (EXE, MSI). {1} isn't one of those.
-You're on day {1} of 30. Everything is unlocked during the trial. Buy a licence any time to keep DDM after it ends.
+You're on day {1} of 30. Everything is unlocked during the trial. Buy a licence any time to keep Faylium after it ends.
 YouTube answered {1}.
 Your computer will {1} in {2} second.
 Your computer will {1} in {2} seconds.
@@ -1649,7 +1649,7 @@ video {1}
 {1} add-ons
 {1} already downloaded
 {1} archive
-{1} are also on this PC.\n\nShould DDM be the one that catches your downloads, videos and magnet links first?
+{1} are also on this PC.\n\nShould Faylium be the one that catches your downloads, videos and magnet links first?
 {1} blocked this file: it may contain a threat.
 {1} carries on from where it stopped.
 {1} carries on from {2}.
@@ -1667,10 +1667,10 @@ video {1}
 {1} file can't be picked out on its own (password, compression or a link): use "{2}" for those.
 {1} file extracted into {2}.
 {1} file has copies ({2} could be freed).
-{1} file inside looks dangerous (marked below): DDM saw it before it reached your PC.
-{1} file inside looks dangerous (marked below): DDM saw it before they reached your PC.
-{1} file inside looks dangerous (marked below): DDM saw them before it reached your PC.
-{1} file inside looks dangerous (marked below): DDM saw them before they reached your PC.
+{1} file inside looks dangerous (marked below): Faylium saw it before it reached your PC.
+{1} file inside looks dangerous (marked below): Faylium saw it before they reached your PC.
+{1} file inside looks dangerous (marked below): Faylium saw them before it reached your PC.
+{1} file inside looks dangerous (marked below): Faylium saw them before they reached your PC.
 {1} file needs an archive program (compressed or password-protected).
 {1} file saved in {2}.
 {1} file · {2} · encrypted
@@ -1682,10 +1682,10 @@ video {1}
 {1} files can't be picked out on its own (password, compression or a link): use "{2}" for those.
 {1} files extracted into {2}.
 {1} files have copies ({2} could be freed).
-{1} files inside look dangerous (marked below): DDM saw it before it reached your PC.
-{1} files inside look dangerous (marked below): DDM saw it before they reached your PC.
-{1} files inside look dangerous (marked below): DDM saw them before it reached your PC.
-{1} files inside look dangerous (marked below): DDM saw them before they reached your PC.
+{1} files inside look dangerous (marked below): Faylium saw it before it reached your PC.
+{1} files inside look dangerous (marked below): Faylium saw it before they reached your PC.
+{1} files inside look dangerous (marked below): Faylium saw them before it reached your PC.
+{1} files inside look dangerous (marked below): Faylium saw them before they reached your PC.
 {1} files need an archive program (compressed or password-protected).
 {1} files saved in {2}.
 {1} files · {2} · encrypted
@@ -1694,8 +1694,8 @@ video {1}
 {1} found a threat in this file. Don't open it.
 {1} is NOT the file the website describes: it was damaged on the way or changed. Redownload it, and don't open it if it's a program.\n\nExpected: {2}\nThis file: {3}
 {1} is already downloaded in this folder.
-{1} is also on this PC.\n\nShould DDM be the one that catches your downloads, videos and magnet links first?
-{1} is downloaded and checked (signed by DedSec).\n\nInstall it now? DDM closes for a few seconds and starts again by itself; unfinished downloads continue where they were.{2}
+{1} is also on this PC.\n\nShould Faylium be the one that catches your downloads, videos and magnet links first?
+{1} is downloaded and checked (signed by DedSec).\n\nInstall it now? Faylium closes for a few seconds and starts again by itself; unfinished downloads continue where they were.{2}
 {1} is encrypted into the private vault and removed from this folder and from the list.
 {1} is exactly the file the website describes ({2}).
 {1} is finished

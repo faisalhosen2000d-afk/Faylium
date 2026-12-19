@@ -1,4 +1,4 @@
-#include "media.hpp"
+﻿#include "media.hpp"
 #include "engines.hpp"
 #include "sites.hpp"
 #include "streams.hpp"
@@ -199,7 +199,7 @@ int saveVideoExtras(const std::string& pageUrl, const std::string& videoPath, bo
                     const std::string& cookies, const std::string& userAgent, std::string& error) {
     if ((!thumb && !subs) || pageUrl.empty() || !httpUrl(pageUrl)) return 0;
     std::string dir = dirName(videoPath), base = stem(baseName(videoPath));
-    if (isYouTube(pageUrl) && !youtube::videoId(pageUrl).empty()) {   // YouTube: DDM's own reader
+    if (isYouTube(pageUrl) && !youtube::videoId(pageUrl).empty()) {   // YouTube: Faylium's own reader
         youtube::Video v;
         if (!youtube::read(pageUrl, cookies, v)) { error = v.error.empty() ? "YouTube couldn't be read." : v.error; return -1; }
         int made = 0;
@@ -385,7 +385,7 @@ int saveSubtitles(const std::string& videoPath, const std::vector<SubTrack>& pic
         if (t.format == "hls") { if (!streams::hlsText(r, t.url, text, e)) { if (error.empty()) error = e; continue; } }
         else if (http::get(r, text, nullptr, 16 * 1024 * 1024, 30) != 200) { if (error.empty()) error = "The subtitles (" + languageName(t.lang) + ") couldn't be fetched."; continue; }
         std::string srt = toSrt(text);
-        if (srt.empty()) { if (error.empty()) error = "The subtitles (" + languageName(t.lang) + ") are in a format DDM can't read."; continue; }
+        if (srt.empty()) { if (error.empty()) error = "The subtitles (" + languageName(t.lang) + ") are in a format Faylium can't read."; continue; }
         std::string lang = sanitizeFileName(t.lang.empty() ? "und" : t.lang);
         if (lang.size() > 24) lang = lang.substr(0, 24);
         std::string name = lang;
@@ -397,7 +397,7 @@ int saveSubtitles(const std::string& videoPath, const std::vector<SubTrack>& pic
     return made;
 }
 
-// The qualities offered for a video, from every stream the site gives (the helper's list, or DDM's own YouTube reader).
+// The qualities offered for a video, from every stream the site gives (the helper's list, or Faylium's own YouTube reader).
 bool formatsFrom(std::vector<F>& fs, VideoInfo& out) {
     // best sound alone (m4a first: it joins into MP4)
     const F* bestAudio = nullptr;
@@ -481,13 +481,13 @@ void hlsFormats(const std::string& url, const RequestInfo& base, const std::map<
 namespace {
 // What the browser on this PC is already playing.
 //
-// When YouTube won't answer DDM — the "prove you aren't a robot" check, most often, which it puts in the way of
+// When YouTube won't answer Faylium — the "prove you aren't a robot" check, most often, which it puts in the way of
 // an address many people share, such as a VPN's — the video is still playing in the browser a few inches away.
-// Its player fetched the streams itself, and the add-on wrote down where from. DDM downloads those.
+// Its player fetched the streams itself, and the add-on wrote down where from. Faylium downloads those.
 //
 // This gets past nothing. The browser had to be allowed to play the video for any of this to exist: a video it
 // can't reach fetched nothing, and there is nothing here to find. What comes out is the quality that was being
-// watched, which is why DDM asks YouTube properly first and only comes here when it is refused.
+// watched, which is why Faylium asks YouTube properly first and only comes here when it is refused.
 bool youtubeFromBrowser(const VideoRequest& r, VideoInfo& out) {
     struct Pick { const SeenStream* s = nullptr; youtube::ItagInfo i; int itag = 0; };
     Pick video, sound, together;
@@ -559,12 +559,12 @@ bool youtubeFromBrowser(const VideoRequest& r, VideoInfo& out) {
         a.exact = a.size > 0;
         out.formats.push_back(a);
     }
-    logLine("youtube: YouTube refused DDM, using what the browser is playing (" + f.selector + ")");
+    logLine("youtube: YouTube refused Faylium, using what the browser is playing (" + f.selector + ")");
     return true;
 }
 } // namespace
 
-// YouTube with DDM's own reader.
+// YouTube with Faylium's own reader.
 bool probeYouTube(const VideoRequest& r, VideoInfo& out, std::function<void(const std::string&)> status) {
     youtube::Video v;
     if (!youtube::read(r.url, r.cookies, v, status)) {
@@ -622,7 +622,7 @@ bool probeYouTube(const VideoRequest& r, VideoInfo& out, std::function<void(cons
 
 namespace {
 
-// ------------------------------------------------------------------ every other site: DDM's own readers
+// ------------------------------------------------------------------ every other site: Faylium's own readers
 std::string fpsText(double fps) { return fps >= 48 ? " · " + std::to_string(static_cast<int>(fps + 0.5)) + "fps" : ""; }
 
 RequestInfo baseRequest(const std::string& cookies, const std::string& userAgent, const std::string& referer, const std::map<std::string, std::string>& headers) {
@@ -710,7 +710,7 @@ void hlsFormats(const std::string& url, const RequestInfo& base, const std::map<
     if (any || audioBw > 0) add.push_back(streamMp3(url, "hls:audio", headers, audioBw, out.duration));
 }
 
-// a DASH stream: qualities in one file go to DDM's normal engine, pieced ones to the stream engine
+// a DASH stream: qualities in one file go to Faylium's normal engine, pieced ones to the stream engine
 void dashFormats(const std::string& url, const RequestInfo& base, const std::map<std::string, std::string>& headers, VideoInfo& out, std::vector<F>& fs,
                  std::vector<VideoFormat>& add, std::string& err) {
     streams::Manifest m;
@@ -1075,7 +1075,7 @@ bool probeVideo(const VideoRequest& r, VideoInfo& out, std::function<void(const 
         if (!ok && hadPage) { out = fromPage; ok = true; }   // nothing better than what the page gave
         if (!ok) out.error = why.empty() ? "No video was found on this page." : why;
     }
-    // a site DDM has no rule for: its name at the end of the title ("… - SiteName", "… | sitename.com") isn't the video's name
+    // a site Faylium has no rule for: its name at the end of the title ("… - SiteName", "… | sitename.com") isn't the video's name
     if (ok && !yt && !isVideoSite(r.url)) {
         std::string t = dropSiteName(out.title, r.url, r.topUrl);
         if (t != out.title) { out.title = t; out.rawTitle = dropSiteName(out.rawTitle, r.url, r.topUrl); }
@@ -1168,9 +1168,9 @@ void pageRenew(DownloadContext& c, const std::string& url, const Task& main, int
     };
 }
 
-// A YouTube stream (googlevideo.com) with DDM's engine: asked in 10 MB pieces (YouTube slows down bigger requests),
+// A YouTube stream (googlevideo.com) with Faylium's engine: asked in 10 MB pieces (YouTube slows down bigger requests),
 // every connection from the first second (its size is in its address), and a fresh address when the old one
-// expires (403) — from DDM's own reader, for the same stream.
+// expires (403) — from Faylium's own reader, for the same stream.
 void youtubeStream(DownloadContext& c, const std::string& url, const Task& main, bool fresh, std::function<void(const std::string&)> onNewUrl) {
     std::string host = urlSite(url);
     if (host != "googlevideo.com" && !endsWith(host, ".googlevideo.com")) return;
@@ -1215,7 +1215,7 @@ void waitNotBefore(DownloadContext& ctx, bool& stopped) {
     }
 }
 
-// A plain single-file video: DDM's own multi-connection engine (resumes where it stopped).
+// A plain single-file video: Faylium's own multi-connection engine (resumes where it stopped).
 DownloadResult tryDirect(DownloadContext& ctx) {
     bool st = false;
     waitNotBefore(ctx, st);
@@ -1262,7 +1262,7 @@ DownloadResult streamPart(DownloadContext& ctx, int index, const std::string& ur
     sub.cookies = streams::sameSite(url, pageOf(main)) ? main.cookies : "";   // the page's cookies stay with the page's site
     sub.userAgent = main.userAgent;
     sub.headers = main.headers;
-    {   // it downloads into DDM's parts folder, out of sight (one an older DDM started next to the video stays there)
+    {   // it downloads into Faylium's parts folder, out of sight (one an older Faylium started next to the video stays there)
         std::string tail = ".stream" + std::to_string(index) + "." + (ext.empty() ? "bin" : ext);
         std::string legacy = joinPath(main.dir, stem(main.fileName) + tail);
         bool old = !main.dir.empty() && (fileExists(legacy) || fileExists(legacy + ".ddmpart"));
@@ -1317,7 +1317,7 @@ DownloadResult streamPart(DownloadContext& ctx, int index, const std::string& ur
     return r;
 }
 
-// picture and sound while they download: in DDM's parts folder (a download from an older DDM: where it already is)
+// picture and sound while they download: in Faylium's parts folder (a download from an older Faylium: where it already is)
 std::string streamPath(const Task& main, int index, const std::string& ext) {
     std::string tail = ".stream" + std::to_string(index) + "." + (ext.empty() ? "bin" : ext);
     std::string legacy = joinPath(main.dir, stem(main.fileName) + tail);
@@ -1328,8 +1328,8 @@ std::string streamPath(const Task& main, int index, const std::string& ext) {
 
 std::string joinerPath(std::function<void(const std::string&)> say, std::string& err) {
     (void)say;
-    std::string j = engines::joiner();   // installed with DDM: nothing to download
-    if (j.empty()) err = "A part of DDM is missing (ffmpeg.exe). Reinstall DDM.";
+    std::string j = engines::joiner();   // installed with Faylium: nothing to download
+    if (j.empty()) err = "A part of Faylium is missing (ffmpeg.exe). Reinstall Faylium.";
     return j;
 }
 
@@ -1343,8 +1343,8 @@ std::string joinInto(const std::string& joiner, const std::string& vpath, const 
         std::string out = out1;
         if (fileExists(out)) out = uniquePath(out);
         // Built next to the file it is about to become, so finishing is a rename and not a second copy of every
-        // byte: DDM's parts folder is often on a different drive from the downloads, and a joined video can be
-        // several gigabytes. It carries DDM's own name until it is whole, so a half-joined file is never taken
+        // byte: Faylium's parts folder is often on a different drive from the downloads, and a joined video can be
+        // several gigabytes. It carries Faylium's own name until it is whole, so a half-joined file is never taken
         // for the finished one. (If that folder has gone, the parts folder still works.)
         std::string tmpDir = dirName(out);
         if (tmpDir.empty() || !dirExists(tmpDir)) { makeDirs(partsFolder()); tmpDir = partsFolder(); }
@@ -1368,7 +1368,7 @@ std::string joinInto(const std::string& joiner, const std::string& vpath, const 
     return "";
 }
 
-// Picture + sound (or sound → MP3) at full speed: both files with DDM's engine, then joined without re-encoding.
+// Picture + sound (or sound → MP3) at full speed: both files with Faylium's engine, then joined without re-encoding.
 DownloadResult tryStreams(DownloadContext& ctx) {
     Task t;
     { std::lock_guard<std::mutex> g(*ctx.mu); t = *ctx.task; }
@@ -1376,7 +1376,7 @@ DownloadResult tryStreams(DownloadContext& ctx) {
     auto fail = [&](const std::string& e) { std::lock_guard<std::mutex> g(*ctx.mu); ctx.task->error = e; return DownloadResult::Failed; };
     std::string err;
     std::string joiner = joinerPath(say, err);
-    if (joiner.empty()) return fail(err.empty() ? "The video joiner is missing. Reinstall DDM." : err);
+    if (joiner.empty()) return fail(err.empty() ? "The video joiner is missing. Reinstall Faylium." : err);
     bool st = false;
     waitNotBefore(ctx, st);
     if (st) return DownloadResult::Stopped;
@@ -1406,7 +1406,7 @@ DownloadResult tryStreams(DownloadContext& ctx) {
     return DownloadResult::Done;
 }
 
-// ------------------------------------------------------------------ HLS / DASH with DDM's stream engine
+// ------------------------------------------------------------------ HLS / DASH with Faylium's stream engine
 bool expiredText(const std::string& e) { return e.find("expired") != std::string::npos || e.find("answered 403") != std::string::npos || e.find("answered 404") != std::string::npos || e.find("answered 410") != std::string::npos; }
 
 // one whole file as the stream engine's pieces: 4 MB byte ranges fetched in parallel (never the whole file in memory)
@@ -1499,7 +1499,7 @@ DownloadResult runStream(DownloadContext& ctx) {
     auto fail = [&](const std::string& e) { std::lock_guard<std::mutex> g(*ctx.mu); ctx.task->error = e; ctx.task->speed = 0; return DownloadResult::Failed; };
     std::string err;
     std::string joiner = joinerPath(say, err);
-    if (joiner.empty()) return fail(err.empty() ? "The video joiner is missing. Reinstall DDM." : err);
+    if (joiner.empty()) return fail(err.empty() ? "The video joiner is missing. Reinstall Faylium." : err);
     makeDirs(t.dir);
     int64_t firstTotal = t.total;
     for (int attempt = 0; attempt < 3; attempt++) {
@@ -1592,7 +1592,7 @@ bool isStreamTask(const Task& t) {
 // is nothing a player could make sense of yet.
 //
 // Only a stream whose picture and sound arrive together can be played while it downloads. Where a site keeps
-// them apart DDM fetches two streams and ffmpeg joins them at the end, so until that moment there is no one
+// them apart Faylium fetches two streams and ffmpeg joins them at the end, so until that moment there is no one
 // file to play; and a download on its way to MP3 is not a video to watch at all.
 std::string streamPreviewFile(const Task& t) {
     if (!isStreamTask(t)) return "";

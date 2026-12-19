@@ -1,4 +1,4 @@
-# Faylium in this language. Lines: English => translation. {1}, {2}: the changing parts (keep them).
+﻿# Faylium in this language. Lines: English => translation. {1}, {2}: the changing parts (keep them).
 # Your own corrections: copy this file to Faylium's data folder\lang\ and edit it; it wins over the built-in one.
 @code ko
 @name 한국어
