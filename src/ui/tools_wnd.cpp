@@ -482,9 +482,9 @@ public:
         fill(dc, r, P.win);
         int pad = S(20);
         RECT t{pad, S(16), r.right - pad, S(44)};
-        text(dc, "Add DDM to your browser", t, P.text, fontBig());
+        text(dc, "Add Faylium to your browser", t, P.text, fontBig());
         RECT st{pad, S(46), r.right - pad, S(92)};
-        text(dc, "With the add-on, DDM catches downloads and shows \"Download this video\" on videos. It takes one click in the browser's store.", st, P.muted, fontSmall(), DT_WORDBREAK);
+        text(dc, "With the add-on, Faylium catches downloads and shows \"Download this video\" on videos. It takes one click in the browser's store.", st, P.muted, fontSmall(), DT_WORDBREAK);
         int y = S(96);
         for (auto& row : rows) {
             RECT ic{pad, y + S(8), pad + S(24), y + S(32)};
