@@ -856,8 +856,8 @@ void MainWindow::nudges() {
             saveSettings();
             std::string names;
             for (size_t i = 0; i < others.size(); i++) names += (i ? (i + 1 == others.size() ? " and " : ", ") : "") + others[i];
-            int r = askBox(nullptr, "Which download manager?", names + (others.size() == 1 ? " is" : " are") + " also on this PC.\n\nShould DDM be the one that catches your downloads, videos and magnet links first?",
-                           {"Use DDM first", "Keep it as it is"}, 0);
+            int r = askBox(nullptr, "Which download manager?", names + (others.size() == 1 ? " is" : " are") + " also on this PC.\n\nShould Faylium be the one that catches your downloads, videos and magnet links first?",
+                           {"Use Faylium first", "Keep it as it is"}, 0);
             if (r == 0) {
                 s.catchBrowser = true; s.catchVideos = true;
                 saveSettings();
