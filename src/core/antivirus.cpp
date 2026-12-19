@@ -31,7 +31,7 @@ HRESULT attachmentScan(const std::string& path, const std::string& url, const st
         IAttachmentExecute* ae = nullptr;
         if (SUCCEEDED(CoCreateInstance(kAttachmentServices, nullptr, CLSCTX_INPROC_SERVER, kIAttachmentExecute, reinterpret_cast<void**>(&ae))) && ae) {
             ae->SetClientGuid(kDdmClient);
-            ae->SetClientTitle(L"DDM");
+            ae->SetClientTitle(L"Faylium");
             ae->SetLocalPath(W(path).c_str());
             if (!url.empty()) ae->SetSource(W(url).c_str());
             if (!referrer.empty()) ae->SetReferrer(W(referrer).c_str());

@@ -226,7 +226,7 @@ int Engine::importList(const std::string& data, std::string& error) {
     }
     bool ok = false;
     Json j = Json::parse(text, &ok);
-    if (!ok) { error = "This file isn't a DDM download list."; return -1; }
+    if (!ok) { error = "This file isn't a Faylium download list."; return -1; }
     const Json& list = j.isArray() ? j : (j["downloads"].isArray() ? j["downloads"] : j["tasks"]);
     int added = 0;
     {
@@ -861,7 +861,7 @@ void Engine::tick() {
         for (auto& u : usage) sum += u.second;
         bool was = limitReached;
         limitReached = L.on && sum >= static_cast<int64_t>(L.maxMB) * 1024 * 1024;
-        if (limitReached && !was && L.warn && onNotice) onNotice("Download limit reached", "DDM downloaded " + std::to_string(L.maxMB) + " MB in the last " + std::to_string(L.everyHours) + " hours. Downloads continue when the limit allows.");
+        if (limitReached && !was && L.warn && onNotice) onNotice("Download limit reached", "Faylium downloaded " + std::to_string(L.maxMB) + " MB in the last " + std::to_string(L.everyHours) + " hours. Downloads continue when the limit allows.");
         for (auto& q : queues::all()) {
             if (q.startAtOn && sec >= q.startAt && q.lastStartDay != today) {
                 bool day = q.daily ? q.days.size() == 7 && q.days[static_cast<size_t>(wd)] == '1' : q.onceDate == today;

@@ -58,7 +58,7 @@ std::string friendlyError(long code, long status) {
     if (status == 401 || status == 403) return "Access denied — the link may have expired. Use Refresh download link.";
     if (status == 404 || status == 410) return "The link has expired or the file was moved. Use Refresh download link.";
     if (status == 416) return "The server refused to continue this file.";
-    if (status >= 500) return "The server had a problem (" + std::to_string(status) + "). DDM will retry.";
+    if (status >= 500) return "The server had a problem (" + std::to_string(status) + "). Faylium will retry.";
     if (status >= 400) return "The server refused the download (" + std::to_string(status) + ").";
     switch (code) {
         case CURLE_COULDNT_RESOLVE_HOST: return "Couldn't find the server — check the address or your internet connection.";
@@ -740,7 +740,7 @@ DownloadResult Download::run() {
                 LARGE_INTEGER got{};
                 if (GetFileSizeEx(file, &got) && got.QuadPart != total) {
                     fatalError = "The file is " + formatBytes(got.QuadPart) + " on the disk but the server said it is "
-                                 + formatBytes(total) + ". It isn't complete, so DDM hasn't finished it.";
+                                 + formatBytes(total) + ". It isn't complete, so Faylium hasn't finished it.";
                     break;
                 }
             }

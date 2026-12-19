@@ -31,7 +31,7 @@ bool loadNet(Net& n, std::string& error) {
     HGLOBAL g = r ? LoadResource(mod, r) : nullptr;
     const unsigned char* p = g ? static_cast<const unsigned char*>(LockResource(g)) : nullptr;
     size_t size = r ? SizeofResource(mod, r) : 0;
-    if (!p || size < 24 || memcmp(p, "DDMN", 4) != 0) { error = "The background remover is missing from this copy of DDM. Reinstall DDM."; return false; }
+    if (!p || size < 24 || memcmp(p, "DDMN", 4) != 0) { error = "The background remover is missing from this copy of Faylium. Reinstall Faylium."; return false; }
     size_t o = 4;
     auto u32 = [&](uint32_t& v) { if (o + 4 > size) return false; memcpy(&v, p + o, 4); o += 4; return true; };
     uint32_t ver, nops, nt, out;

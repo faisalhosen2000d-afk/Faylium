@@ -76,7 +76,7 @@ bool gunzip(const std::string& in, const std::string& out, Progress p, std::atom
 // Windows' own encoder. Nothing is downloaded.
 std::string runFfmpeg(std::vector<std::string> args, const std::string& out, double duration, const std::string& what, Progress p, std::atomic<bool>* stop, std::string& err) {
     std::string own = engines::joiner();
-    if (own.empty()) { err = "A part of DDM is missing (ffmpeg.exe). Reinstall DDM."; return ""; }
+    if (own.empty()) { err = "A part of Faylium is missing (ffmpeg.exe). Reinstall Faylium."; return ""; }
     bool x264 = std::find(args.begin(), args.end(), "libx264") != args.end();
     std::vector<std::string> job;   // Windows' H.264 encoder works by bitrate (x264's -preset / -crf don't apply)
     for (size_t i = 0; i < args.size(); i++) {
@@ -152,7 +152,7 @@ int extract(const std::string& archive, const std::string& outDir, Progress p, s
     xray::extract(*s, idx, all, outDir, true, [&](int64_t d, int64_t t, const std::string& cur) { if (p) p(t > 0 ? static_cast<double>(d) / static_cast<double>(t) : -1, "Unpacking " + baseName(replaceAll(cur, "/", "\\")) + "…"); }, res);
     s.reset();
     if (!tmpTar.empty()) DeleteFileW(W(tmpTar).c_str());
-    if (blocked && res.saved == 0) { error = "This archive is packed in a way DDM can't unpack (" + idx.entries[0].why + "). Open it with an archive program."; return -1; }
+    if (blocked && res.saved == 0) { error = "This archive is packed in a way Faylium can't unpack (" + idx.entries[0].why + "). Open it with an archive program."; return -1; }
     if (!res.problems.empty() && res.saved == 0) { error = res.problems.front(); return -1; }
     if (blocked) error = std::to_string(blocked) + (blocked == 1 ? " file needs" : " files need") + " an archive program (compressed or password-protected).";
     return res.saved;
@@ -375,7 +375,7 @@ bool cleanOffice(const std::string& b, std::string& out, int& removed, std::stri
     if (ok) out.assign(static_cast<const char*>(buf), size);
     mz_zip_writer_end(&w);
     mz_zip_reader_end(&r);
-    if (!ok) err = "DDM couldn't rewrite this document.";
+    if (!ok) err = "Faylium couldn't rewrite this document.";
     return ok;
 }
 
@@ -386,7 +386,7 @@ bool swapIn(const std::string& in, const std::string& clean, std::string& err) {
     SHFILEOPSTRUCTW op{};
     op.wFunc = FO_DELETE; op.pFrom = from.c_str(); op.fFlags = FOF_ALLOWUNDO | FOF_NOCONFIRMATION | FOF_SILENT | FOF_NOERRORUI;
     if (SHFileOperationW(&op) != 0 || op.fAnyOperationsAborted || fileExists(in)) {
-        err = "The clean copy is saved as " + baseName(clean) + " (the original is in use, so DDM left it).";
+        err = "The clean copy is saved as " + baseName(clean) + " (the original is in use, so Faylium left it).";
         return false;
     }
     if (!MoveFileExW(W(clean).c_str(), W(in).c_str(), MOVEFILE_REPLACE_EXISTING)) { err = "The clean copy is saved as " + baseName(clean) + "."; return false; }
@@ -402,7 +402,7 @@ bool canStripMetadata(const std::string& fileName) {
 std::string stripMetadata(const std::string& in, Progress p, std::atomic<bool>* stop, std::string& error, std::string* summary) {
     std::string e = lower(extOf(in));
     if (e == "pdf") { error = "PDF files aren't supported: their properties can't be removed without leaving a copy inside the file."; return ""; }
-    if (!canStripMetadata(in)) { error = "DDM can remove metadata from pictures (JPEG, PNG, WebP), video, audio and Office documents."; return ""; }
+    if (!canStripMetadata(in)) { error = "Faylium can remove metadata from pictures (JPEG, PNG, WebP), video, audio and Office documents."; return ""; }
     if (!fileExists(in)) { error = "The file isn't there any more."; return ""; }
     std::string clean = joinPath(dirName(in), stem(baseName(in)) + " (no metadata)." + extOf(in));
     clean = uniquePath(clean);
@@ -423,7 +423,7 @@ std::string stripMetadata(const std::string& in, Progress p, std::atomic<bool>* 
         if (p) p(-1, "Removing the metadata…");
         if (fileSize(in) > 512LL * 1024 * 1024) { error = "The file is too big for this tool (at most 512 MB)."; return ""; }
         std::string b, out;
-        if (!readFile(in, b)) { error = "DDM couldn't read the file."; return ""; }
+        if (!readFile(in, b)) { error = "Faylium couldn't read the file."; return ""; }
         bool ok = false;
         if (e == "png") ok = cleanPng(b, out, removed);
         else if (e == "webp") ok = cleanWebp(b, out, removed);
@@ -431,7 +431,7 @@ std::string stripMetadata(const std::string& in, Progress p, std::atomic<bool>* 
         else ok = cleanJpeg(b, out, removed);
         if (!ok) { if (error.empty()) error = "This file is damaged or isn't really a ." + e + " file."; return ""; }
         if (removed == 0) { if (summary) *summary = "There was no metadata in " + baseName(in) + "."; if (p) p(1, "Done"); return in; }
-        if (!writeFileAtomic(clean, out)) { error = "DDM couldn't save the clean file."; return ""; }
+        if (!writeFileAtomic(clean, out)) { error = "Faylium couldn't save the clean file."; return ""; }
         what = metaOffice().count(e) ? "The document's properties (author, company, last saved by, dates, title, tags, custom fields) were removed."
                                      : "Camera, GPS position, dates, software, comments and other hidden details were removed (" + std::to_string(removed) + (removed == 1 ? " part)." : " parts).");
     }
