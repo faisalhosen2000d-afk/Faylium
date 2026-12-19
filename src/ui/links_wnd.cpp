@@ -256,8 +256,8 @@ public:
         for (auto& p : items) if (p.checked) chosen.push_back(&p);
         if (chosen.empty()) return;
         std::string base = trim(folder.get());
-        if (!sortCats.checked && (base.empty() || !makeDirs(base))) { askBox(h, "Save all to", "DDM can't use the folder " + base + ".", {"OK"}, 0); return; }
-        if (chosen.size() > 200 && askBox(h, "Download links", "Download " + std::to_string(chosen.size()) + " items? DDM runs a few at a time (Options → Connection → Downloads at the same time).", {"Download them", "Cancel"}, 0) != 0) return;
+        if (!sortCats.checked && (base.empty() || !makeDirs(base))) { askBox(h, "Save all to", "Faylium can't use the folder " + base + ".", {"OK"}, 0); return; }
+        if (chosen.size() > 200 && askBox(h, "Download links", "Download " + std::to_string(chosen.size()) + " items? Faylium runs a few at a time (Options → Connection → Downloads at the same time).", {"Download them", "Cancel"}, 0) != 0) return;
         int added = 0;
         std::vector<std::pair<std::string, RequestInfo>> unnamed;
         for (auto* p : chosen) {

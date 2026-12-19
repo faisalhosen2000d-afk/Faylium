@@ -95,7 +95,7 @@ void powerAction(HWND owner, const std::string& action, bool force, const std::s
     CountdownWnd d;
     d.action = action;
     if (!heading.empty()) d.title = heading;
-    if (d.createDialog(nullptr, "DDM", S(460), S(150))) {
+    if (d.createDialog(nullptr, "Faylium", S(460), S(150))) {
         d.build();
         SetWindowPos(d.hwnd(), HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);
         d.runModal();

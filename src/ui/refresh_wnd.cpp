@@ -101,8 +101,8 @@ public:
         RECT t2{S(84), S(46), r.right - S(18), S(68)};
         text(dc, t.fileName, t2, P.muted, fontUI(), DT_END_ELLIPSIS);
         std::string body = t.pageUrl.empty()
-            ? "DDM doesn't know which page this file came from. Open that page in your browser and click the file's download link: DDM recognises it as this download and carries on from " + percentText(t) + "."
-            : "DDM opened the page this file came from in your browser. Click the download link for this file there (sign in or solve the check if the site asks). DDM recognises it as this download, takes the new link and carries on from " + percentText(t) + ": nothing already downloaded is lost.";
+            ? "Faylium doesn't know which page this file came from. Open that page in your browser and click the file's download link: Faylium recognises it as this download and carries on from " + percentText(t) + "."
+            : "Faylium opened the page this file came from in your browser. Click the download link for this file there (sign in or solve the check if the site asks). Faylium recognises it as this download, takes the new link and carries on from " + percentText(t) + ": nothing already downloaded is lost.";
         RECT b{S(18), S(86), r.right - S(18), r.bottom - S(64)};
         text(dc, body, b, P.text, fontUI(), DT_WORDBREAK);
     }
@@ -144,7 +144,7 @@ void note(const std::string& title, const std::string& text) { if (Engine::get()
 void refreshLinkDialog(HWND owner, const std::string& id) {
     Task t;
     if (!Engine::get().find(id, t) || t.state == State::Complete) return;
-    if (t.kind == "torrent") { askBox(owner, "Refresh download link", "Torrents don't use a download link: DDM finds other people sharing the file by itself.", {"OK"}, 0); return; }
+    if (t.kind == "torrent") { askBox(owner, "Refresh download link", "Torrents don't use a download link: Faylium finds other people sharing the file by itself.", {"OK"}, 0); return; }
     if (t.state == State::Running) Engine::get().pause(id);
     if (t.kind == "mega") { Engine::get().start(id); return; }   // MEGA links don't expire: DDM asks MEGA again by itself
     if (t.kind == "video") {   // fresh addresses for the same quality, straight from the video's page

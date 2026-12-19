@@ -204,19 +204,19 @@ public:
         int qs = 0;
         for (int i = 0; i < 7; i++) if (s.videoQuality == qv[i]) qs = i;
         quality = drop(0, "Video quality", {"Ask every time", "Best", "1080p", "720p", "480p", "360p", "Sound only (MP3)"}, qs, S(220));
-        startWin = check(0, "Start DDM with Windows (in the tray)", s.startWithWindows, "Behaviour");
+        startWin = check(0, "Start Faylium with Windows (in the tray)", s.startWithWindows, "Behaviour");
         prompt = check(0, "Show \"Download File Info\" for new downloads", s.showPrompt);
         progress = check(0, "Show the progress window when a download starts", s.showProgress);
         complete = check(0, "Show \"Download complete\" when a download finishes", s.showComplete);
-        closeTray = check(0, "The close button (X) keeps DDM running in the tray", s.closeToTray);
+        closeTray = check(0, "The close button (X) keeps Faylium running in the tray", s.closeToTray);
         minTray = check(0, "Minimize to the tray", s.minimizeToTray);
-        autoUpd = check(0, "Update DDM by itself (new versions install quietly when nothing is downloading)", s.autoUpdate);
+        autoUpd = check(0, "Update Faylium by itself (new versions install quietly when nothing is downloading)", s.autoUpdate);
         delAsk = check(0, "Ask each time whether a deleted download\'s file goes to the Recycle Bin or for good", s.deleteAsk);
         delPerm = check(0, "When it doesn\'t ask: delete the file for good, not to the Recycle Bin", s.deletePermanent);
         pages[0].back().when = [this] { return !delAsk->checked; };
         delAsk->onChange = [this](bool) { showTab(0); };
         minTarget = drop(0, "A download window's – button", {"Hides it in the tray", "Minimizes it to the taskbar"}, s.progressToTray ? 0 : 1, S(260), "Download windows");
-        trayIcons = drop(0, "Download windows in the tray", {"Share DDM's icon (like IDM)", "Get an icon each"}, s.trayOneIcon ? 0 : 1, S(260));
+        trayIcons = drop(0, "Download windows in the tray", {"Share Faylium's icon (like IDM)", "Get an icon each"}, s.trayOneIcon ? 0 : 1, S(260));
         tabLimit = check(0, "Show the \"Speed limiter\" tab", s.tabLimiter);
         tabDone = check(0, "Show the \"When done\" tab", s.tabWhenDone);
         tabSec = check(0, "Show the \"Security\" tab (link check, live SHA-256, antivirus)", s.tabSecurity);
@@ -275,7 +275,7 @@ public:
             for (auto& p : http::userAgentPresets()) names.push_back(p.first);
             names.push_back("Your own…");
             int sel = std::max(0, std::min(static_cast<int>(names.size()) - 1, s.manualUserAgentPreset));
-            uaPick = drop(1, "Identify DDM as", names, sel, S(330), "User agent (downloads you add yourself)");
+            uaPick = drop(1, "Identify Faylium as", names, sel, S(330), "User agent (downloads you add yourself)");
             uaCustom = field(1, "Your own user agent", sel == static_cast<int>(names.size()) - 1 ? s.manualUserAgent : "", 0);
             pages[1].back().when = [this] { return uaPick->selected == static_cast<int>(http::userAgentPresets().size()); };
             uaPick->onChange = [this](int) { showTab(1); };
@@ -318,7 +318,7 @@ public:
         }
         addNote(3, "Downloads stay here until they finish, then go to their folder: your folders only ever hold finished files.", S(34));
         autoRetry = check(3, "Retry automatically when the connection drops", s.autoRetry, "While downloading");
-        autoResume = check(3, "Continue unfinished downloads when DDM starts", s.autoResumeOnStart);
+        autoResume = check(3, "Continue unfinished downloads when Faylium starts", s.autoResumeOnStart);
         autoExtract = check(3, "Extract archives after downloading (ZIP, 7z, RAR — into a folder next to the archive)", s.autoExtract);
         rules = field(3, "", s.folderRules, 0, S(84), true, "Folders by website");
         addNote(3, "One rule per line: site=folder — e.g. youtube.com=Videos\\YouTube (inside the download folder, or a full path).", S(34));
@@ -386,7 +386,7 @@ public:
             button(5, b.name, "Get the extension", "open", [key, url] { if (!integration::openInBrowser(key, url)) App::openUrl(url); }, firstBrowser ? "Browsers on this PC" : "");   // opens in that browser
             firstBrowser = false;
         }
-        button(5, "Browser can't reach DDM?", "Repair", "refresh", [this] { integration::registerHost(); askBox(h, "Repair", "Done. Restart your browser.", {"OK"}, 0); }, "Repair");
+        button(5, "Browser can't reach Faylium?", "Repair", "refresh", [this] { integration::registerHost(); askBox(h, "Repair", "Done. Restart your browser.", {"OK"}, 0); }, "Repair");
         // ------------------------------------------------ Security
         scan = check(6, "Scan downloaded files with the antivirus when they finish", s.scanWithAntivirus, "Antivirus");
         scanWhat = drop(6, "What to scan", {"Every downloaded file", "Programs, archives and documents only"}, s.antivirusOnlyRisky ? 1 : 0, S(300));
@@ -402,23 +402,23 @@ public:
         }
         avArgs = field(6, "Command-line options (%1 = the file)", s.antivirusArgs, 0);
         pages[6].back().when = [this] { return avWhich->selected == 1; };
-        addNote(6, "The scan runs in the background right after a file is saved, before you open it. A file with a threat is marked in red in the list and you get a message; if your antivirus removes it, DDM tells you.", S(48));
+        addNote(6, "The scan runs in the background right after a file is saved, before you open it. A file with a threat is marked in red in the list and you get a message; if your antivirus removes it, Faylium tells you.", S(48));
         avWhich->onChange = [this](int) { showTab(6); };
         linkBox = check(6, "Check every link and file before and while downloading", s.linkCheck, "Link & site check");
-        addNote(6, "Brand-new sites, look-alike names (micros0ft…), sites spreading malware, programs disguised as pictures or documents. The result shows as a coloured button in Download File Info and in the download window's Security tab. Nothing about your downloads is sent anywhere: DDM only asks a public registry when a site was registered.", S(66));
+        addNote(6, "Brand-new sites, look-alike names (micros0ft…), sites spreading malware, programs disguised as pictures or documents. The result shows as a coloured button in Download File Info and in the download window's Security tab. Nothing about your downloads is sent anywhere: Faylium only asks a public registry when a site was registered.", S(66));
         motwBox = check(6, "Mark downloaded files as coming from the internet, like your browser does (SmartScreen, Protected View)", s.markOfTheWeb, "Downloaded files");
         verifyBox = check(6, "Check each file's checksum (SHA-256, MD5…) when the server publishes one", s.autoVerifyHash);
         stealth = check(6, "Put finished downloads straight into the private vault (encrypted, removed from the folder)", s.stealthDefault, "Private vault");
         button(6, "Private vault", "Open the vault…", "M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z", [this] { showVault(h); });
         // ------------------------------------------------ Data
-        backup = check(7, "Back up the download list automatically (encrypted .ddm — only DDM can open it)", s.listBackupEnabled, "Your download list");
+        backup = check(7, "Back up the download list automatically (encrypted .ddm — only Faylium can open it)", s.listBackupEnabled, "Your download list");
         backupEvery = drop(7, "Back up every", {"3 hours", "6 hours", "1 day"}, s.listBackupHours == 3 ? 0 : s.listBackupHours == 24 ? 2 : 1, S(160));
         button(7, "Backups", "Back up now and open the folder", "folder", [] { Engine::get().backupNow(); ShellExecuteW(nullptr, L"open", W(Engine::get().backupFolder()).c_str(), nullptr, nullptr, SW_SHOWNORMAL); });
         button(7, "Export the list", "Export…", "down", [this] { exportList(); });
         button(7, "Import a list", "Import…", "plus", [this] { importList(); });
         button(7, "Export settings", "Export…", "down", [this] { exportSettings(); }, "Settings");
         button(7, "Import settings", "Import…", "plus", [this] { importSettings(); });
-        button(7, "DDM's data folder", "Open", "folder", [] { ShellExecuteW(nullptr, L"open", W(dataDir()).c_str(), nullptr, nullptr, SW_SHOWNORMAL); });
+        button(7, "Faylium's data folder", "Open", "folder", [] { ShellExecuteW(nullptr, L"open", W(dataDir()).c_str(), nullptr, nullptr, SW_SHOWNORMAL); });
 
         ok.create(h, "OK", BtnStyle::Primary);
         cancel.create(h, "Cancel");
@@ -535,7 +535,7 @@ public:
     }
 
     void exportList() {
-        std::string f = pickFile(h, "DDM list, encrypted (*.ddm)|*.ddm|DDM list, plain (*.json)|*.json", true, "ddm-downloads.ddm");
+        std::string f = pickFile(h, "Faylium list, encrypted (*.ddm)|*.ddm|Faylium list, plain (*.json)|*.json", true, "ddm-downloads.ddm");
         if (f.empty()) return;
         std::string json = Engine::get().exportJson();
         bool ok;
@@ -552,7 +552,7 @@ public:
         askBox(h, n < 0 ? "Couldn't import" : "Imported", n < 0 ? err : std::to_string(n) + (n == 1 ? " download added." : " downloads added."), {"OK"}, 0);
     }
     void exportSettings() {
-        std::string f = pickFile(h, "DDM settings (*.json)|*.json", true, "ddm-settings.json");
+        std::string f = pickFile(h, "Faylium settings (*.json)|*.json", true, "ddm-settings.json");
         if (f.empty()) return;
         saveSettings();
         std::string data;
@@ -563,12 +563,12 @@ public:
         askBox(h, "Export settings", writeFileAtomic(f, j.dump(true)) ? "Settings saved." : "Couldn't save the file.", {"OK"}, 0);
     }
     void importSettings() {
-        std::string f = pickFile(h, "DDM settings (*.json)|*.json|All files|*.*");
+        std::string f = pickFile(h, "Faylium settings (*.json)|*.json|All files|*.*");
         if (f.empty()) return;
         std::string data;
         bool good = false;
         Json j = readFile(f, data) ? Json::parse(data, &good) : Json();
-        if (!good || !j.isObject() || !j.has("connections")) { askBox(h, "Import settings", "This isn't a DDM settings file.", {"OK"}, 0); return; }
+        if (!good || !j.isObject() || !j.has("connections")) { askBox(h, "Import settings", "This isn't a Faylium settings file.", {"OK"}, 0); return; }
         Json mine = Json::parse([] { std::string d; readFile(joinPath(dataDir(), "options.json"), d); return d; }());
         for (auto k : {"winX", "winY", "winW", "winH", "winMax", "proxyPass", "vtApiKey"}) if (mine.has(k)) j[k] = mine[k];
         writeFileAtomic(joinPath(dataDir(), "options.json"), j.dump(true));
@@ -614,12 +614,12 @@ public:
         }
         std::string base = trim(baseFolder->get());
         s.downloadFolder = (base.empty() || lower(base) == lower(downloadsDir())) ? "" : base;
-        if (!s.downloadFolder.empty() && !makeDirs(s.downloadFolder)) { showTab(3); askBox(h, "Download folder", "DDM can't use the folder " + s.downloadFolder + ".", {"OK"}, 0); return false; }
+        if (!s.downloadFolder.empty() && !makeDirs(s.downloadFolder)) { showTab(3); askBox(h, "Download folder", "Faylium can't use the folder " + s.downloadFolder + ".", {"OK"}, 0); return false; }
         {
             std::string pd = trim(partsDir->get());
             s.partsFolder = (pd.empty() || iequals(pd, joinPath(dataDir(), "temp"))) ? "" : pd;
             bool full = s.partsFolder.size() > 2 && ((s.partsFolder[1] == ':' && (s.partsFolder[2] == '\\' || s.partsFolder[2] == '/')) || startsWith(s.partsFolder, "\\\\"));   // a whole path (C:\… or \\server\…)
-            if (!s.partsFolder.empty() && (!full || !makeDirs(s.partsFolder))) { showTab(3); askBox(h, "Folder for unfinished downloads", "DDM can't use the folder " + s.partsFolder + ".", {"OK"}, 0); return false; }
+            if (!s.partsFolder.empty() && (!full || !makeDirs(s.partsFolder))) { showTab(3); askBox(h, "Folder for unfinished downloads", "Faylium can't use the folder " + s.partsFolder + ".", {"OK"}, 0); return false; }
             std::string from = partsFolder(), to = s.partsFolder.empty() ? joinPath(dataDir(), "temp") : s.partsFolder;
             if (!iequals(from, to)) {
                 if (Engine::get().running() > 0) { showTab(3); askBox(h, "Folder for unfinished downloads", "Pause your downloads first, then change this folder.", {"OK"}, 0); return false; }
@@ -647,7 +647,7 @@ public:
         }
         s.btSeedMinutes = std::max(0, atoi(btMinutes->get().c_str()));
         s.btMoveTo = trim(btMoveTo->get());
-        if (!s.btMoveTo.empty() && !makeDirs(s.btMoveTo)) { showTab(4); askBox(h, "Torrents", "DDM can't use the folder " + s.btMoveTo + ".", {"OK"}, 0); return false; }
+        if (!s.btMoveTo.empty() && !makeDirs(s.btMoveTo)) { showTab(4); askBox(h, "Torrents", "Faylium can't use the folder " + s.btMoveTo + ".", {"OK"}, 0); return false; }
         {
             int port = atoi(trim(btPort->get()).c_str());
             if (port < 1024 || port > 65535) { showTab(4); askBox(h, "Torrents", "The port must be a number from 1024 to 65535.", {"OK"}, 0); btPort->focus(); return false; }

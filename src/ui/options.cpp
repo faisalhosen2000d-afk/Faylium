@@ -90,7 +90,7 @@ public:
 
 void showAboutWindow(HWND owner) {
     AboutWnd d;
-    if (!d.createDialog(owner, "About DDM", S(600), S(320))) return;
+    if (!d.createDialog(owner, "About Faylium", S(600), S(320))) return;
     d.build();
     d.runModal();
 }

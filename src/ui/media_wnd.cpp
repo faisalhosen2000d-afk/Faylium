@@ -138,7 +138,7 @@ public:
         start();
     }
     void start() {
-        if (url.empty()) { problem = "DDM couldn't start its player on this PC."; showPlayBtn(false); EnableWindow(playBtn.hwnd(), FALSE); return; }
+        if (url.empty()) { problem = "Faylium couldn't start its player on this PC."; showPlayBtn(false); EnableWindow(playBtn.hwnd(), FALSE); return; }
         static HMODULE mf = systemDll(L"mfplat.dll");
         static HMODULE mp = systemDll(L"mfplay.dll");
         auto startup = mf ? reinterpret_cast<MFStartupFn>(reinterpret_cast<void*>(GetProcAddress(mf, "MFStartup"))) : nullptr;
@@ -379,7 +379,7 @@ public:
         }
         refreshMainWindow();
         close(0);
-        if (sub.checked) askBox(nullptr, "Subscribed", "DDM checks " + (list.title.empty() ? std::string("this list") : list.title) + " every few hours and downloads its new videos by itself (" + q + ").\n\nTools → Subscriptions shows and stops your subscriptions.", {"OK"}, 0);
+        if (sub.checked) askBox(nullptr, "Subscribed", "Faylium checks " + (list.title.empty() ? std::string("this list") : list.title) + " every few hours and downloads its new videos by itself (" + q + ").\n\nTools → Subscriptions shows and stops your subscriptions.", {"OK"}, 0);
         (void)added;
     }
     void layout() override {
@@ -510,7 +510,7 @@ public:
         text(dc, "Subscriptions", t1, P.text, fontBig());
         RECT t2{S(18), S(42), r.right - S(18), S(64)};
         text(dc, !note.empty() ? note : subs.empty() ? "None yet. Paste a YouTube playlist or channel link (or Tasks → Download playlist or channel…) and tick Subscribe." :
-                 "DDM checks every few hours and downloads new videos by itself, in the quality you chose.", t2, P.muted, fontUI(), DT_END_ELLIPSIS);
+                 "Faylium checks every few hours and downloads new videos by itself, in the quality you chose.", t2, P.muted, fontUI(), DT_END_ELLIPSIS);
     }
     LRESULT proc(UINT m, WPARAM w, LPARAM l) override {
         if (m == kChecked) {
@@ -607,7 +607,7 @@ public:
         else if (addrs.empty()) body = "This PC isn't connected to a network right now.";
         else {
             body = "Scan the code with your phone's camera (the phone must be on the same Wi-Fi), or open this link on it:\n\n" + addrs[0] +
-                   "\n\nAdd links, pause, resume, stop or remove downloads and watch their progress.\n\nIf Windows asks whether DDM may use your network, allow private networks.";
+                   "\n\nAdd links, pause, resume, stop or remove downloads and watch their progress.\n\nIf Windows asks whether Faylium may use your network, allow private networks.";
             if (addrs.size() > 1) body += "\n\nOther networks of this PC: " + addrs[1].substr(0, addrs[1].find("/?"));
         }
         text(dc, body, info, error.empty() ? P.text : P.bad, fontUI(), DT_WORDBREAK);

@@ -256,7 +256,7 @@ public:
         shareBtn.create(h, "Share (seed)");
         save.onClick = [this] { saveOptions(); };
         recheckBtn.onClick = [this] {
-            if (!bt::recheck(id)) askBox(h, "Check files again", "Start the torrent (or share it) first; DDM then checks every piece on the disk.", {"OK"}, 0);
+            if (!bt::recheck(id)) askBox(h, "Check files again", "Start the torrent (or share it) first; Faylium then checks every piece on the disk.", {"OK"}, 0);
             refresh();
         };
         shareBtn.onClick = [this] {
@@ -521,7 +521,7 @@ public:
         lPiece.create(h, "Piece size");
         piece.create(h, {"Automatic", "64 KB", "256 KB", "1 MB", "4 MB", "16 MB"}, 0);
         priv.create(h, "Private torrent (only its trackers: no DHT, no peer exchange)", false);
-        startSeed.create(h, "Start sharing it in DDM when it's made", true);
+        startSeed.create(h, "Start sharing it in Faylium when it's made", true);
         status.create(h, "");
         status.setColor(P.muted);
         bar.create(h);
@@ -627,7 +627,7 @@ public:
             bar.set(1);
             size_t nl = res->second.find('\n');
             std::string file = res->second.substr(0, nl), magnet = nl == std::string::npos ? "" : res->second.substr(nl + 1);
-            status.setText("Made " + baseName(file) + (startSeed.checked ? " — DDM is sharing it (Torrents → Seeding)." : "."));
+            status.setText("Made " + baseName(file) + (startSeed.checked ? " — Faylium is sharing it (Torrents → Seeding)." : "."));
             status.setColor(P.good);
             int a = askBox(h, "Create torrent", "The torrent is ready:\n" + file + (magnet.empty() ? "" : "\n\nIts magnet link can be copied to share it without the file."), magnet.empty() ? std::vector<std::string>{"Open folder", "OK"} : std::vector<std::string>{"Open folder", "Copy magnet link", "OK"}, 0);
             if (a == 0) {

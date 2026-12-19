@@ -400,7 +400,7 @@ public:
         } else sub = idx.format + (req.local || isTorrent() ? "" : " · read in " + std::string(secs) + " (" + formatBytes(idx.bytesRead) + ")");
         notes.clear();
         for (auto& w : idx.warnings) notes.push_back({w, P.bad});
-        if (risky) notes.push_back({std::to_string(risky) + (risky == 1 ? " file inside looks" : " files inside look") + " dangerous (marked below): DDM saw " + (risky == 1 ? "it" : "them") + " before " + (risky == 1 ? "it" : "they") + " reached your PC.", P.bad});
+        if (risky) notes.push_back({std::to_string(risky) + (risky == 1 ? " file inside looks" : " files inside look") + " dangerous (marked below): Faylium saw " + (risky == 1 ? "it" : "them") + " before " + (risky == 1 ? "it" : "they") + " reached your PC.", P.bad});
         if (blocked && idx.listing && !isTorrent()) notes.push_back({std::to_string(blocked) + (blocked == 1 ? " file can't" : " files can't") + " be picked out on its own (password, compression or a link): use \"" + std::string(req.local ? "Open the folder" : "Download whole file") + "\" for " + (blocked == 1 ? "it." : "those."), P.warn});
         for (auto& n : idx.notes) notes.push_back({n, P.muted});
         if (idx.listing && !risky && idx.warnings.empty()) notes.push_back({isTorrent() ? "Nothing suspicious in the file list. Tick only the files you want." : "Nothing suspicious inside. Only the files you tick are downloaded" + std::string(anyCrc() ? ", each one checked with its checksum." : "."), P.good});
@@ -441,7 +441,7 @@ public:
             return;
         }
         std::string out = trim(dest.get());
-        if (out.empty() || !makeDirs(out)) { askBox(h, "X-Ray", "DDM can't create the folder " + out + ".", {"OK"}, 0); return; }
+        if (out.empty() || !makeDirs(out)) { askBox(h, "X-Ray", "Faylium can't create the folder " + out + ".", {"OK"}, 0); return; }
         int risky = 0;
         for (size_t i : which) if (!idx.entries[i].risk.empty()) risky++;
         if (risky && askBox(h, "X-Ray", std::to_string(risky) + (risky == 1 ? " of the files you ticked looks" : " of the files you ticked look") + " dangerous. Download anyway?", {"Download anyway", "Cancel"}, 1) != 0) return;
@@ -655,7 +655,7 @@ void showXRayFor(HWND owner, const std::string& taskId) {
         if (lower(extOf(v)) == "torrent") { std::string data; readFile(v, data); r.torrentData = data; r.name = baseName(v); }
         else { r.local = true; r.url = v; r.name = baseName(v); }
     } else if (looksLikeUrl(v) && !isMagnet(v)) { r.url = v; r.name = fileNameFromUrl(v); }
-    else { askBox(owner, "X-Ray", "That isn't a link or a file DDM can open.", {"OK"}, 0); return; }
+    else { askBox(owner, "X-Ray", "That isn't a link or a file Faylium can open.", {"OK"}, 0); return; }
     showXRay(owner, r, [v](int res, const XRayRequest& x) {
         if (x.selectFiles.empty() || res != 1) return;   // a torrent: download only the chosen files
         LinkRequest lr; lr.url = v; lr.kind = "torrent"; lr.videoFormat = x.selectFiles; lr.source = "paste";

@@ -147,10 +147,10 @@ static std::string offerKey(const LinkRequest& r) {
 
 static Json videoFormatsFor(const Json& msg) {
     Json reply = Json::object();
-    if (!settings().catchVideos) { reply["ok"] = false; reply["error"] = "Turned off in DDM (Options → Browser)."; return reply; }
+    if (!settings().catchVideos) { reply["ok"] = false; reply["error"] = "Turned off in Faylium (Options → Browser)."; return reply; }
     LinkRequest r = requestFromJson(msg);
     r.kind = "video";
-    if (r.url.empty() || !looksLikeUrl(r.url)) { reply["ok"] = false; reply["error"] = "This video has no address DDM can read."; return reply; }
+    if (r.url.empty() || !looksLikeUrl(r.url)) { reply["ok"] = false; reply["error"] = "This video has no address Faylium can read."; return reply; }
     std::shared_ptr<std::mutex> one;
     {
         std::lock_guard<std::mutex> g(g_offerMu);
@@ -614,7 +614,7 @@ void App::offerUpdate(bool manual, bool atStart) {
     auto u = update::check(false);
     HWND owner = mainHwnd() && IsWindowVisible(mainHwnd()) ? mainHwnd() : nullptr;
     if (!u.newer) {
-        if (manual) ui::askBox(owner, "Check for updates", u.error.empty() ? "You have the newest DDM (" DDM_VERSION ")." : u.error, {"OK"}, 0);
+        if (manual) ui::askBox(owner, "Check for updates", u.error.empty() ? "You have the newest Faylium (" DDM_VERSION ")." : u.error, {"OK"}, 0);
         return;
     }
     // How often this one version has been announced: at most three times, and never twice in a day. A version
@@ -644,8 +644,8 @@ void App::offerUpdate(bool manual, bool atStart) {
         }).detach();
         return;
     }
-    std::string body = "DDM " + u.version + " is available (you have " DDM_VERSION ")." + (u.notes.empty() ? "" : "\n\n" + u.notes);
-    int r = ui::askBox(owner, "A new DDM is available", body, u.setup.empty() ? std::vector<std::string>{"Open the download page", "Later"} : std::vector<std::string>{"Download and install", "Open the download page", "Later"}, 0);
+    std::string body = "Faylium " + u.version + " is available (you have " DDM_VERSION ")." + (u.notes.empty() ? "" : "\n\n" + u.notes);
+    int r = ui::askBox(owner, "A new Faylium is available", body, u.setup.empty() ? std::vector<std::string>{"Open the download page", "Later"} : std::vector<std::string>{"Download and install", "Open the download page", "Later"}, 0);
     if (u.setup.empty()) { if (r == 0) openUrl(u.url); return; }
     if (r == 1) { openUrl(u.url); return; }
     if (r != 0) return;
@@ -711,8 +711,8 @@ void App::newDownload(const LinkRequest& r0) {
         if (floodHoldsBack(tell)) {
             if (tell) {
                 std::string site = urlSite(r.pageUrl.empty() ? r.referer : r.pageUrl);
-                auto* n = new std::pair<std::string, std::string>("DDM held back a flood of downloads",
-                    (site.empty() ? std::string("A page") : site) + " started several downloads by itself. DDM isn't asking about them for a minute. Nothing was downloaded.");
+                auto* n = new std::pair<std::string, std::string>("Faylium held back a flood of downloads",
+                    (site.empty() ? std::string("A page") : site) + " started several downloads by itself. Faylium isn't asking about them for a minute. Nothing was downloaded.");
                 if (!mainHwnd() || !PostMessageW(mainHwnd(), WM_APP + 43, 0, reinterpret_cast<LPARAM>(n))) delete n;
             }
             logLine("flood: not taken from the browser: " + r.url.substr(0, 120));
@@ -756,7 +756,7 @@ void App::openFile(const std::string& id) {
     if (t.state != State::Complete && !fileExists(t.path())) {
         ui::askBox(mainHwnd(), "Open",
                    "This download hasn't finished yet, so there's no file to open.\n\n"
-                   "DDM will save it as " + t.fileName + " in " + t.dir + " once it's done.",
+                   "Faylium will save it as " + t.fileName + " in " + t.dir + " once it's done.",
                    {"OK"}, 0);
         return;
     }

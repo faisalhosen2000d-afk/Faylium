@@ -425,7 +425,7 @@ public:
         safety.create(p, "", BtnStyle::Pill, "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z");
         safety.show(false);
         safety.onClick = [this] { explainSafety(); };
-        tooltip(h, safety.hwnd(), "What DDM found out about this link and file");
+        tooltip(h, safety.hwnd(), "What Faylium found out about this link and file");
         SetTimer(h, 7, 600, nullptr);
         existing.onClick = [this] {
             std::string f = existingPath();
@@ -878,11 +878,11 @@ public:
         if (linkRep.level == inspect::Level::Danger && settings().linkCheck) {
             std::string why;
             for (auto& f : linkRep.findings) if (f.level == inspect::Level::Danger) why += "• " + f.text + "\n";
-            if (askBox(h, "Dangerous download", "DDM found signs that this file could harm your PC:\n\n" + why + "\nDownload it only if you trust where it comes from.", {"Cancel", "Download anyway"}, 0) != 1) return;
+            if (askBox(h, "Dangerous download", "Faylium found signs that this file could harm your PC:\n\n" + why + "\nDownload it only if you trust where it comes from.", {"Cancel", "Download anyway"}, 0) != 1) return;
         }
         if (path.empty() || baseName(path).empty()) { SetFocus(saveAs.edit()); return; }
         std::string dir = dirName(path);
-        if (!makeDirs(dir)) { askBox(h, "Save As", "DDM can't create the folder " + dir + ".", {"OK"}, 0); return; }
+        if (!makeDirs(dir)) { askBox(h, "Save As", "Faylium can't create the folder " + dir + ".", {"OK"}, 0); return; }
         std::string target = path;
         bool replace = false;
         if (fileExists(target) && !ours(target)) {
@@ -2217,7 +2217,7 @@ void trayHint() {   // once a session: say where the window went
     if (said) return;
     said = true;
     auto* c = settings().trayOneIcon
-        ? new std::pair<std::string, std::string>("The download keeps going", "Its window is in DDM's tray icon: click the icon to see all your downloads live, double-click it to bring the windows back.")
+        ? new std::pair<std::string, std::string>("The download keeps going", "Its window is in Faylium's tray icon: click the icon to see all your downloads live, double-click it to bring the windows back.")
         : new std::pair<std::string, std::string>("The download keeps going", "Its window is in the tray with its own icon: double-click it to bring the window back, right-click it to pause, stop or cancel.");
     if (!PostMessageW(App::get().mainHwnd(), WM_APP + 43, 0, reinterpret_cast<LPARAM>(c))) delete c;
 }
@@ -2466,7 +2466,7 @@ void verifyChecksumDialog(HWND owner, const std::string& id) {
 
 void verifyDone(HWND owner, LPARAM l) {
     std::unique_ptr<VerifyJob> j(reinterpret_cast<VerifyJob*>(l));
-    if (j->got.empty()) { Engine::get().setVerify(j->id, ""); askBox(owner, "Verify checksum", "DDM couldn't read " + baseName(j->file) + ".", {"OK"}, 0); return; }
+    if (j->got.empty()) { Engine::get().setVerify(j->id, ""); askBox(owner, "Verify checksum", "Faylium couldn't read " + baseName(j->file) + ".", {"OK"}, 0); return; }
     if (j->want.empty()) {
         Engine::get().setVerify(j->id, "");
         int r = askBox(owner, "Verify checksum", baseName(j->file) + "\n\nSHA-256: " + j->got, {"Copy", "Close"}, 1);

@@ -209,7 +209,7 @@ void fileTool(HWND me, const std::string& key, std::string f) {
         if (f.empty()) f = pickFile(me, "Pictures, video, audio and Office documents|*.jpg;*.jpeg;*.png;*.webp;*.mp4;*.m4v;*.mov;*.mkv;*.webm;*.avi;*.wmv;*.mp3;*.m4a;*.flac;*.ogg;*.opus;*.wav;*.docx;*.xlsx;*.pptx;*.odt;*.ods;*.odp|All files|*.*");
         if (f.empty()) return;
         if (!tools::canStripMetadata(f) || lower(extOf(f)) == "pdf") {
-            askBox(me, "Remove metadata", lower(extOf(f)) == "pdf" ? "PDF files aren't supported: their properties can't be removed without leaving a copy inside the file." : "DDM can remove metadata from pictures (JPEG, PNG, WebP), video, audio and Office documents (Word, Excel, PowerPoint, OpenDocument).", {"OK"}, 0);
+            askBox(me, "Remove metadata", lower(extOf(f)) == "pdf" ? "PDF files aren't supported: their properties can't be removed without leaving a copy inside the file." : "Faylium can remove metadata from pictures (JPEG, PNG, WebP), video, audio and Office documents (Word, Excel, PowerPoint, OpenDocument).", {"OK"}, 0);
             return;
         }
         if (askBox(me, "Remove metadata", "Remove everything " + baseName(f) + " says about where, when, by whom and with what it was made (camera, GPS position, dates, author, software, comments, tags)?\n\nThe picture, sound or text stays exactly as it is. The original goes to the Recycle Bin.", {"Remove metadata", "Cancel"}, 0) != 0) return;
@@ -282,7 +282,7 @@ public:
         add(0, "Pictures and privacy", "Compress a picture", "A smaller copy (longest side 1920 px) of a JPEG, PNG, BMP or GIF", "Choose picture…", "image", [me] { fileTool(me, "compress-picture", ""); });
         add(0, "", "Remove metadata", "GPS position, camera, author, dates and tags out of pictures, video, audio and Office files", "Choose file…", "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4", [me] { fileTool(me, "strip-meta", ""); });
         add(1, "Pictures", "Remove image background", "The subject cut out on a transparent background (PNG), worked out on your PC: nothing is uploaded", "Choose picture…", "M4 5h16v14H4z M8 15l3-3 2 2 3-4 2 3 M9 9.5a1.2 1.2 0 1 0 0.01 0", [me] { fileTool(me, "remove-bg", ""); });
-        add(1, "Help", "Logs", "What DDM noted while working (useful if something goes wrong)", "Open", "M6 3h9l4 4v14H6z M9 12h7 M9 16h7", [] { showInFolder(joinPath(dataDir(), "ddm.log")); });
+        add(1, "Help", "Logs", "What Faylium noted while working (useful if something goes wrong)", "Open", "M6 3h9l4 4v14H6z M9 12h7 M9 16h7", [] { showInFolder(joinPath(dataDir(), "ddm.log")); });
         for (auto& it : items) {
             auto b = std::make_unique<Button>();
             b->create(h, it.button);
@@ -537,7 +537,7 @@ void showAddonReminder(HWND owner, const std::vector<integration::BrowserInfo>& 
     auto* d = new AddonWnd();
     for (auto& b : missing) { AddonWnd::Row r; r.b = b; d->rows.push_back(std::move(r)); }
     int ht = S(96) + static_cast<int>(missing.size()) * S(44) + S(80);
-    showModeless(d, nullptr, "DDM", S(560), ht);
+    showModeless(d, nullptr, "Faylium", S(560), ht);
     open = d->hwnd();
     // like a notification: the bottom-right corner of the screen
     RECT wa; SystemParametersInfoW(SPI_GETWORKAREA, 0, &wa, 0);

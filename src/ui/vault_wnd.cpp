@@ -138,7 +138,7 @@ public:
         pw.set(""); pw2.set("");
         if (m == Setup) {
             head.setText("Set up your private vault");
-            sub.setText("Files in the vault are encrypted (AES-256) and hidden. Only DDM can open them, and only with your password — no other program or Windows user can see them. There's no way to recover the files if you forget the password.");
+            sub.setText("Files in the vault are encrypted (AES-256) and hidden. Only Faylium can open them, and only with your password — no other program or Windows user can see them. There's no way to recover the files if you forget the password.");
             go.setText("Create vault");
             pw.hint("Password"); pw2.hint("The same password again");
         } else if (m == Locked) {

@@ -501,7 +501,7 @@ public:
             for (auto& bk : g_books) if (std::find(bk.topics.begin(), bk.topics.end(), t) != bk.topics.end() && !bk.title.empty()) bk.open = true;
             fillContents();
         }
-        SetWindowTextW(h, W(g_topics[static_cast<size_t>(t)].title + " — " + i18n::tr("DDM Help")).c_str());
+        SetWindowTextW(h, W(g_topics[static_cast<size_t>(t)].title + " — " + i18n::tr("Faylium Help")).c_str());
         redraw();
     }
 
@@ -792,7 +792,7 @@ void showHelpTopic(HWND owner, const std::string& topic) {
         return;
     }
     auto* d = new HelpWnd();
-    if (!d->createDialog(nullptr, "DDM Help", S(1080), S(720), true, true)) { delete d; return; }
+    if (!d->createDialog(nullptr, "Faylium Help", S(1080), S(720), true, true)) { delete d; return; }
     g_help = d->hwnd();
     g_helpObj = d;
     d->build(topic);

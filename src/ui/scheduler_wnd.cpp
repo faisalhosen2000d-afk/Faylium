@@ -115,7 +115,7 @@ public:
         qlist.nameCols = {0};
         oneTime.create(p, "One-time downloading", true); oneTime.radio = true;
         periodic.create(p, "Periodic synchronization", false); periodic.radio = true;
-        onStartup.create(p, "Start download on DDM startup", false);
+        onStartup.create(p, "Start download on Faylium startup", false);
         startAt.create(p, "Start download at", false);
         startTime.create(p, 23 * 3600);
         once.create(p, "Once at", true); once.radio = true;
@@ -134,7 +134,7 @@ public:
         openPath.create(p, "");
         browse.create(p, "…");
         hangUp.create(p, "Hang up modem when done", false);
-        exitDone.create(p, "Exit DDM when done", false);
+        exitDone.create(p, "Exit Faylium when done", false);
         turnOff.create(p, "Turn off computer when done", false);
         turnOffMode.create(p, {"Shut down", "Sleep", "Hibernate", "Restart"}, 0);
         force.create(p, "Force processes to terminate", false);
@@ -148,8 +148,8 @@ public:
         lNoMore.create(p, "Download no more than"); lMBytes.create(p, "MBytes"); lEvery.create(p, "every"); lHours.create(p, "hours");
         limMB.create(p, "200"); limHours.create(p, "5");
         limWarn.create(p, "Show warning when limit is reached", true);
-        limRecheck.create(p, "Check the limit again on DDM startup", false);
-        limNote.create(p, "Some internet providers allow only a certain amount of data per period. DDM pauses downloads when the limit is reached and continues them when it allows.");
+        limRecheck.create(p, "Check the limit again on Faylium startup", false);
+        limNote.create(p, "Some internet providers allow only a certain amount of data per period. Faylium pauses downloads when the limit is reached and continues them when it allows.");
         limNote.wrap = true; limNote.small = true; limNote.setColor(P.muted);
         condCharging.create(p, "Only download while the laptop is plugged in", settings().condCharging);
         lBattery.create(p, "Pause downloads when the battery is below");

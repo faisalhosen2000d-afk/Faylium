@@ -434,7 +434,7 @@ bool MainWindow::create() {
                                                      {"Subscriptions…", "", CmdSubscriptions}, {"Phone remote…", "", CmdRemote}, MenuItem::sep(),
                                                      {"Browser integration…", "", CmdBrowser}}; }},
         {"Help", [] {
-            std::vector<MenuItem> v{{"Help", "F1", CmdHelp}, MenuItem::sep(), {"Check for updates", "", CmdUpdates}, MenuItem::sep(), {"About DDM", "", CmdAbout}};
+            std::vector<MenuItem> v{{"Help", "F1", CmdHelp}, MenuItem::sep(), {"Check for updates", "", CmdUpdates}, MenuItem::sep(), {"About Faylium", "", CmdAbout}};
             return v; }},
     };
     menu.onCommand = [this](UINT c) { command(c); };
@@ -679,7 +679,7 @@ void MainWindow::updateTray() {
     std::string tip;
     if (run == 1 && one) {
         tip = one->fileName + "\n" + (one->total > 0 ? std::to_string(static_cast<int>(one->progress() * 100)) + "% · " : "") + formatKBps(one->speed) + (one->eta >= 0 ? " · " + formatDuration(one->eta) + " left" : "");
-    } else if (run > 1) tip = "DDM — " + std::to_string(run) + " downloading · " + formatKBps(speed);
+    } else if (run > 1) tip = "Faylium — " + std::to_string(run) + " downloading · " + formatKBps(speed);
     else tip = "Faylium Download Manager";
     std::wstring wt = W(i18n::tr(tip));
     if (run > 1) {   // like IDM: each download with its percentage, as many as the tip holds
@@ -711,7 +711,7 @@ void MainWindow::updateTray() {
 }
 
 void MainWindow::trayMenu() {
-    std::vector<MenuItem> v = {{"Open DDM", "", CmdShow}, {"Add URL…", "Ctrl+N", CmdAddUrl}, MenuItem::sep(), {"Pause all", "", CmdPauseAll}, {"Resume all", "", CmdResumeAll}};
+    std::vector<MenuItem> v = {{"Open Faylium", "", CmdShow}, {"Add URL…", "Ctrl+N", CmdAddUrl}, MenuItem::sep(), {"Pause all", "", CmdPauseAll}, {"Resume all", "", CmdResumeAll}};
     v[0].bold = true;
     auto hidden = progressInTray();   // download windows minimized into the tray
     if (!hidden.empty()) {
@@ -866,9 +866,9 @@ void MainWindow::nudges() {
                 std::vector<std::string> keys;
                 for (auto& b : integration::browsers()) if (b.installed && btns.size() < 3) { btns.push_back((b.key == "chrome" ? std::string("Chrome") : b.key == "edge" ? std::string("Edge") : b.key == "firefox" ? std::string("Firefox") : b.name) + " add-ons"); keys.push_back(b.key); }
                 btns.push_back("Done");
-                int k = askBox(nullptr, "DDM catches downloads first",
-                               "DDM now takes downloads from your browsers and opens magnet links.\n\nOne more step: browsers let only one add-on take a download. In each browser, turn off the add-on of " + names +
-                               " so it doesn't take the file before DDM (DDM can open the browser's add-ons page for you).", btns, static_cast<int>(btns.size()) - 1);
+                int k = askBox(nullptr, "Faylium catches downloads first",
+                               "Faylium now takes downloads from your browsers and opens magnet links.\n\nOne more step: browsers let only one add-on take a download. In each browser, turn off the add-on of " + names +
+                               " so it doesn't take the file before Faylium (Faylium can open the browser's add-ons page for you).", btns, static_cast<int>(btns.size()) - 1);
                 if (k >= 0 && k < static_cast<int>(keys.size())) integration::openExtensionsPage(keys[static_cast<size_t>(k)]);
             }
             SetTimer(h, 78, 2 * 60 * 1000, nullptr);   // one question at a time: the add-on reminder comes a little later
@@ -896,7 +896,7 @@ void MainWindow::contextMenu(POINT pt) {
     std::vector<MenuItem> v;
     if (done) { v.push_back({"Open", "", CmdOpen}); v.back().bold = true; v.push_back({"Open folder", "", CmdOpenFolder}); }
     else { v.push_back({"Show progress", "", CmdShowProgress}); v.back().bold = true; v.push_back({"Open folder", "", CmdOpenFolder}); }
-    if (sel.size() == 1 && preview::canPlay(t)) v.push_back({done ? "Play in DDM" : "Play while downloading", "", CmdPlay});
+    if (sel.size() == 1 && preview::canPlay(t)) v.push_back({done ? "Play in Faylium" : "Play while downloading", "", CmdPlay});
     v.push_back(MenuItem::sep());
     bool active = t.state == State::Running || t.state == State::Queued;
     if (!done) {   // one Pause / Resume (as the toolbar), and Stop
@@ -1238,7 +1238,7 @@ void MainWindow::command(UINT id) {
         case CmdOptions: App::get().showOptions(); break;
         case CmdScheduler: showScheduler(h); break;
         case CmdXRay: showXRayFor(h, sel.empty() ? "" : sel.front()); break;
-        case CmdGrabber: askBox(h, "Grabber", "Right-click any page in your browser and choose \"Download all links with DDM\" to pick files from it.", {"OK"}, 0); break;
+        case CmdGrabber: askBox(h, "Grabber", "Right-click any page in your browser and choose \"Download all links with Faylium\" to pick files from it.", {"OK"}, 0); break;
         case CmdExit: App::get().quit(); break;
         case CmdShow: showFromTray(); break;
         case CmdOpen: if (!sel.empty()) App::get().openFile(sel.front()); break;
@@ -1553,9 +1553,9 @@ LRESULT MainWindow::proc(UINT m, WPARAM w, LPARAM l) {
         if (w == 5) {   // this DDM replaced an older one
             std::unique_ptr<std::string> prev(reinterpret_cast<std::string*>(l));
             auto u = update::check(false);
-            std::string body = i18n::tr("DDM was updated to " DDM_VERSION " (from " + *prev + "). The old version was replaced and its installer removed; your downloads and settings stayed as they were.") +
+            std::string body = i18n::tr("Faylium was updated to " DDM_VERSION " (from " + *prev + "). The old version was replaced and its installer removed; your downloads and settings stayed as they were.") +
                                (u.version == DDM_VERSION && !u.notes.empty() ? "\n\n" + i18n::tr("What's new:") + "\n" + u.notes : std::string());
-            askBox(IsWindowVisible(h) ? h : nullptr, "DDM is up to date", body, {"OK"}, 0);
+            askBox(IsWindowVisible(h) ? h : nullptr, "Faylium is up to date", body, {"OK"}, 0);
             return 0;
         }
         if (w == 3) {   // updating by itself: installed as soon as nothing is downloading
@@ -1569,7 +1569,7 @@ LRESULT MainWindow::proc(UINT m, WPARAM w, LPARAM l) {
             std::unique_ptr<std::string> path(reinterpret_cast<std::string*>(l));
             if (!path->empty() && (*path)[0] == '!') { askBox(h, "Update", "The update couldn't be downloaded: " + path->substr(1), {"OK"}, 0); return 0; }
             auto u = update::check(false);
-            std::string what = u.version.empty() ? "A new DDM" : "DDM " + u.version;
+            std::string what = u.version.empty() ? "A new Faylium" : "Faylium " + u.version;
             if (askBox(IsWindowVisible(h) ? h : nullptr, "Update ready", what + " is downloaded and checked (signed by Faysal Hosen).\n\nInstall it now? Faylium closes for a few seconds and starts again by itself; unfinished downloads continue where they were." + (u.notes.empty() ? std::string() : "\n\nWhat's new:\n" + u.notes), {"Install now", "Later"}, 0) == 0) {
                 // quietly: the installer replaces DDM and starts it again
                 if (reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L"open", W(*path).c_str(), L"/S", nullptr, SW_SHOWNORMAL)) > 32) App::get().quit();

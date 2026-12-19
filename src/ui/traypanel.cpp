@@ -160,12 +160,12 @@ void paint(HWND h, HDC dc, RECT rc) {
     }
     if (g_more) {
         RECT mr{S(18), headH() + static_cast<int>(g_rows.size()) * rowH(), rc.right - S(18), headH() + static_cast<int>(g_rows.size()) * rowH() + S(24)};
-        text(dc, "+ " + std::to_string(g_more) + " more in DDM", mr, P.muted, fontSmall(), DT_LEFT | DT_SINGLELINE | DT_VCENTER);
+        text(dc, "+ " + std::to_string(g_more) + " more in Faylium", mr, P.muted, fontSmall(), DT_LEFT | DT_SINGLELINE | DT_VCENTER);
     }
     RECT fs{S(12), rc.bottom - footH(), rc.right - S(12), rc.bottom - footH() + 1};
     fill(dc, fs, P.line);
     bool anyRun = g_running > 0;
-    const char* labels[3] = {"Open DDM", "Show windows", anyRun ? "Pause all" : "Resume all"};
+    const char* labels[3] = {"Open Faylium", "Show windows", anyRun ? "Pause all" : "Resume all"};
     for (int k = 0; k < 3; k++) {
         RECT b = footBtn(k);
         bool off = k == 1 && g_hidden == 0;
@@ -254,7 +254,7 @@ void toggleTrayPanel() {
     }
     g_rows = gather(g_more, g_running, g_hidden, g_speed);
     g_hover = -1;
-    HWND h = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_LAYERED, kClass, L"DDM", WS_POPUP, 0, 0, panelW(), panelH(), nullptr, nullptr, GetModuleHandleW(nullptr), nullptr);
+    HWND h = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_LAYERED, kClass, L"Faylium", WS_POPUP, 0, 0, panelW(), panelH(), nullptr, nullptr, GetModuleHandleW(nullptr), nullptr);
     if (!h) return;
     g_panel = h;
     DWORD round = 2;   // Windows 11: rounded corners
