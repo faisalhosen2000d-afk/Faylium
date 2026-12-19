@@ -86,6 +86,11 @@ jobs:
             -DBUILD_SHARED_LIBS=OFF -Dstatic_runtime=ON \
             -Ddeprecated-functions=OFF \
             -DBOOST_ROOT="$GITHUB_WORKSPACE/third_party/boost" \
+            -DBoost_INCLUDE_DIR="$GITHUB_WORKSPACE/third_party/boost" \
+            -DOPENSSL_ROOT_DIR="$PREFIX" \
+            -DOPENSSL_INCLUDE_DIR="$PREFIX/include" \
+            -DOPENSSL_SSL_LIBRARY="$PREFIX/lib/libssl.a" \
+            -DOPENSSL_CRYPTO_LIBRARY="$PREFIX/lib/libcrypto.a" \
             -DCMAKE_CXX_FLAGS="-D_WIN32_WINNT=0x0601 -I$GITHUB_WORKSPACE/third_party/boost"
           cmake --build build-lt --target install
 
