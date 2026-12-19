@@ -51,6 +51,10 @@ jobs:
             -DCMAKE_PREFIX_PATH="$PREFIX" \
             -DBUILD_SHARED_LIBS=OFF -DBUILD_CURL_EXE=OFF \
             -DCURL_USE_MBEDTLS=ON -DCURL_USE_SCHANNEL=OFF \
+            -DMBEDTLS_INCLUDE_DIR="$PREFIX/include" \
+            -DMBEDTLS_LIBRARY="$PREFIX/lib/libmbedtls.a" \
+            -DMBEDX509_LIBRARY="$PREFIX/lib/libmbedx509.a" \
+            -DMBEDCRYPTO_LIBRARY="$PREFIX/lib/libmbedcrypto.a" \
             -DCURL_USE_LIBPSL=OFF -DUSE_LIBIDN2=OFF \
             -DCURL_ZLIB=OFF -DCURL_BROTLI=OFF -DCURL_ZSTD=OFF \
             -DUSE_NGHTTP2=OFF -DCURL_USE_LIBSSH2=OFF \
