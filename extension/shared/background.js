@@ -4,7 +4,7 @@
  * - Puts a "Download this video" button on videos (YouTube, TikTok, Facebook, Reels, Instagram, X…): click it to
  *   see the qualities DDM found and pick one. Nothing opens by itself.
  * - The toolbar icon turns DDM off for one tab (black icon with a red X) and back on.
- * - Right-click: Download with DDM (link, picture, video, anything under the pointer), selected links, all links, all pictures.
+ * - Right-click: Download with Faylium (link, picture, video, anything under the pointer), selected links, all links, all pictures.
  * Talks to DDM through native messaging (host "com.faysal.faylium").
  */
 'use strict';
@@ -34,7 +34,7 @@ function native(msg) {
   return new Promise((resolve, reject) => {
     try {
       msg = Object.assign({ ext: api.runtime.getManifest().version }, msg);
-      Promise.resolve(api.runtime.sendNativeMessage(HOST, msg)).then((res) => (res ? resolve(res) : reject(new Error('No answer from DDM'))), reject);
+      Promise.resolve(api.runtime.sendNativeMessage(HOST, msg)).then((res) => (res ? resolve(res) : reject(new Error('No answer from Faylium'))), reject);
     } catch (e) { reject(e); }
   });
 }
@@ -94,7 +94,7 @@ function paintTab(tabId) {
   const off = offTabs.has(tabId);
   try {
     action.setIcon({ tabId, imageData: { 16: drawIcon(16, off), 32: drawIcon(32, off) } });
-    action.setTitle({ tabId, title: off ? 'DDM is off on this tab — click to turn it on' : 'DDM — click to turn it off on this tab' });
+    action.setTitle({ tabId, title: off ? 'Faylium is off on this tab — click to turn it on' : 'Faylium — click to turn it off on this tab' });
   } catch (e) {}
 }
 
@@ -476,7 +476,7 @@ function videoTitle(msg, tab, framed) {
 const isYt = (u) => /^https?:\/\/([^/]*\.)?(youtube\.com|youtu\.be|youtube-nocookie\.com)\//i.test(u || '');
 async function videoFormats(msg, tab, frameId) {
   if (!tab || tab.id === undefined) return { ok: false, error: 'No tab' };
-  if (offTabs.has(tab.id)) return { ok: false, error: 'DDM is turned off on this tab (click its icon to turn it on).' };
+  if (offTabs.has(tab.id)) return { ok: false, error: 'Faylium is turned off on this tab (click its icon to turn it on).' };
   const page = msg.pageUrl || tab.url || '';
   const framed = typeof frameId === 'number' && frameId !== 0;
   const streams = await streamsOf(tab.id);
@@ -521,14 +521,14 @@ function menus() {
       api.contextMenus.removeAll(() => {
         void api.runtime.lastError;
         const items = [
-          { id: 'ddm-link', title: 'Download with DDM', contexts: ['link'] },
-          { id: 'ddm-media', title: 'Download this video with DDM', contexts: ['video', 'audio'] },
-          { id: 'ddm-image', title: 'Download image with DDM', contexts: ['image'] },
-          { id: 'ddm-selection', title: 'Download selected links with DDM', contexts: ['selection'] },
-          { id: 'ddm-here', title: 'Download with DDM', contexts: ['page', 'frame'] },
-          { id: 'ddm-all-links', title: 'Download all links with DDM…', contexts: ['page', 'frame'] },
-          { id: 'ddm-all-images', title: 'Download all images with DDM…', contexts: ['page', 'frame'] },
-          { id: 'ddm-pdf', title: 'Save this page as PDF with DDM', contexts: ['page', 'frame'] },
+          { id: 'ddm-link', title: 'Download with Faylium', contexts: ['link'] },
+          { id: 'ddm-media', title: 'Download this video with Faylium', contexts: ['video', 'audio'] },
+          { id: 'ddm-image', title: 'Download image with Faylium', contexts: ['image'] },
+          { id: 'ddm-selection', title: 'Download selected links with Faylium', contexts: ['selection'] },
+          { id: 'ddm-here', title: 'Download with Faylium', contexts: ['page', 'frame'] },
+          { id: 'ddm-all-links', title: 'Download all links with Faylium…', contexts: ['page', 'frame'] },
+          { id: 'ddm-all-images', title: 'Download all images with Faylium…', contexts: ['page', 'frame'] },
+          { id: 'ddm-pdf', title: 'Save this page as PDF with Faylium', contexts: ['page', 'frame'] },
         ];
         let left = items.length;
         for (const it of items) api.contextMenus.create(it, () => { void api.runtime.lastError; if (--left === 0) done(); });
@@ -541,10 +541,10 @@ function menus() {
 // what to tell the user when the browser can't reach DDM
 function whyNoAnswer(e) {
   const m = String((e && e.message) || e || '').toLowerCase();
-  if (m.includes('not found')) return 'DDM isn\u2019t set up for this browser yet. Start DDM once (or Options \u2192 Browser \u2192 Repair), then try again.';
-  if (m.includes('forbidden')) return 'DDM doesn\u2019t know this copy of the add-on yet. Start DDM, wait a few seconds, then try again.';
-  if (m.includes('exited') || m.includes('disconnected')) return 'DDM\u2019s helper stopped. Start DDM, then try again.';
-  return 'DDM isn\u2019t answering. Start DDM, then try again.';
+  if (m.includes('not found')) return 'Faylium isn\u2019t set up for this browser yet. Start Faylium once (or Options \u2192 Browser \u2192 Repair), then try again.';
+  if (m.includes('forbidden')) return 'Faylium doesn\u2019t know this copy of the add-on yet. Start Faylium, wait a few seconds, then try again.';
+  if (m.includes('exited') || m.includes('disconnected')) return 'Faylium\u2019s helper stopped. Start Faylium, then try again.';
+  return 'Faylium isn\u2019t answering. Start Faylium, then try again.';
 }
 
 function ask(tabId, msg, frameId) {

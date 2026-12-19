@@ -184,7 +184,7 @@
     close.appendChild(svg(['M7 7l10 10', 'M17 7L7 17'], 13, TEXT));
     close.title = 'Hide the button for this video';
     btn.appendChild(close);
-    btn.title = 'DDM: download this video';
+    btn.title = 'Faylium: download this video';
     btn.addEventListener('mouseenter', () => { overBtn = true; css(btn, { background: INK2, opacity: '1' }); clearTimeout(hideTimer); });
     btn.addEventListener('mouseleave', () => { overBtn = false; css(btn, { background: INK, opacity: panelOpen ? '1' : String(REST) }); scheduleHide(); });
     btn.addEventListener('click', (e) => {
@@ -491,7 +491,7 @@
       if (f.group !== group) { group = f.group; row(group === 'Audio' ? 'Sound only' : 'Video', '', null, { head: true }); }
       row(f.label, f.detail || 'size unknown', () => pick(res.token, i));
     });
-    if (!(res.formats || []).length) row('Open in DDM', 'choose there', () => pick(res.token, -1));
+    if (!(res.formats || []).length) row('Open in Faylium', 'choose there', () => pick(res.token, -1));
   }
   // Opens at once: with every quality when DDM already read them, otherwise with "Best quality" and "Sound only" to
   // click right away while the full list arrives (usually within a second).
@@ -519,8 +519,8 @@
       if (my !== busyToken || !panelOpen) return;
       if (!res || !res.ok) {
         clearList();
-        row(res && res.error ? res.error : 'DDM isn’t answering. Start DDM, then try again.', '', null, { bad: true, wrap: true });
-        row('Open in DDM anyway', '', () => pick(res && res.token, -1));
+        row(res && res.error ? res.error : 'Faylium isn’t answering. Start Faylium, then try again.', '', null, { bad: true, wrap: true });
+        row('Open in Faylium anyway', '', () => pick(res && res.token, -1));
         return;
       }
       fillFormats(res);
@@ -528,13 +528,13 @@
     }).catch(() => {
       if (my !== busyToken) return;
       clearList();
-      row('DDM isn’t answering. Start DDM, then try again.', '', null, { bad: true, wrap: true });
+      row('Faylium isn’t answering. Start Faylium, then try again.', '', null, { bad: true, wrap: true });
     });
   }
   function closePanel() { panelOpen = false; busyToken++; if (panel) css(panel, { display: 'none' }); if (btn && !overBtn) css(btn, { opacity: String(REST) }); }
   function pick(token, index, quick) {
     closePanel();
-    setLabel('Sent to DDM');
+    setLabel('Sent to Faylium');
     setTimeout(() => setLabel('Download this video'), 2500);
     const v = current, page = v ? videoPage(v) : location.href, src = v ? fileSrc(v) : '';
     const title = v ? titleOf(v, page) : '', duration = v && isFinite(v.duration) ? Math.round(v.duration) : 0;
