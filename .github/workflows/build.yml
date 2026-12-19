@@ -40,7 +40,7 @@ jobs:
           cmake -S mbedtls-3.6.2 -B build-mbedtls -G Ninja \
             -DCMAKE_TOOLCHAIN_FILE="$TC" \
             -DCMAKE_INSTALL_PREFIX="$PREFIX" \
-            -DENABLE_PROGRAMS=OFF -DENABLE_TESTING=OFF
+            -DENABLE_PROGRAMS=OFF -DENABLE_TESTING=OFF -DMBEDTLS_FATAL_WARNINGS=OFF
           cmake --build build-mbedtls --target install
 
           echo "=== 2. curl 8.11.1 ==="
