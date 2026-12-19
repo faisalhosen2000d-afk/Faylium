@@ -79,7 +79,7 @@ void loadCached() {
     if (readFile(cacheFile(), d) && readFile(cacheFile() + ".sig", s)) applyStores(d, s);
 }
 
-void // offerExternal(const std::wstring& root, const std::string& id, const char* updateUrl) {
+void offerExternal(const std::wstring& root, const std::string& id, const char* updateUrl) {
     if (id.empty()) return;
     setValue(root + W(id), L"update_url", updateUrl);
 }
