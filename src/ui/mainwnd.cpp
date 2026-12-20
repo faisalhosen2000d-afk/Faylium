@@ -1572,8 +1572,18 @@ LRESULT MainWindow::proc(UINT m, WPARAM w, LPARAM l) {
             std::string what = u.version.empty() ? "A new Faylium" : "Faylium " + u.version;
             if (askBox(IsWindowVisible(h) ? h : nullptr, "Update ready", what + " is downloaded and checked (signed by Faysal Hosen).\n\nInstall it now? Faylium closes for a few seconds and starts again by itself; unfinished downloads continue where they were." + (u.notes.empty() ? std::string() : "\n\nWhat's new:\n" + u.notes), {"Install now", "Later"}, 0) == 0) {
                 // quietly: the installer replaces DDM and starts it again
-                if (reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L"open", W(*path).c_str(), L"/S", nullptr, SW_SHOWNORMAL)) > 32) App::get().quit();
-                else askBox(h, "Update", "The installer couldn't be started. Run it yourself: " + *path, {"OK"}, 0);
+                std::wstring wpath = W(*path);
+                for (auto& ch : wpath) if (ch == L'/') ch = L'\\';
+                std::wstring wdir = W(dirName(*path));
+                for (auto& ch : wdir) if (ch == L'/') ch = L'\\';
+                DeleteFileW((wpath + L":Zone.Identifier").c_str());
+                INT_PTR rc = reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L"open", wpath.c_str(), L"/S", wdir.c_str(), SW_SHOWNORMAL));
+                if (rc <= 32) rc = reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L"runas", wpath.c_str(), L"/S", wdir.c_str(), SW_SHOWNORMAL));
+                if (rc > 32) App::get().quit();
+                else {
+                    logLine("update: ShellExecuteW failed rc=" + std::to_string(rc) + " gle=" + std::to_string(GetLastError()));
+                    askBox(h, "Update", "The installer couldn't be started (code " + std::to_string(rc) + "). Run it yourself: " + *path, {"OK"}, 0);
+                }
             }
             return 0;
         }
