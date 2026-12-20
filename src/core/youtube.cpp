@@ -37,12 +37,12 @@ struct PlayerClient {
     const char* what;        // for the log
 };
 const PlayerClient kClients[] = {
+    {"VISIONOS", "1.02", "101", "Mozilla/5.0 (Macintosh; Intel Mac OS X 15_7_3) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15",
+     "Apple", "RealityDevice17,1", "visionOS", "26.5.23O471", "the Apple Vision Pro app"},
     {"TVHTML5", "7.20250120.19.00", "7", "Mozilla/5.0 (PlayStation; PlayStation 4/12.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Safari/605.1.15",
      "Sony", "PS4", "PlayStation", "12.00", "a living-room TV"},
     {"IOS", "20.03.02", "5", "com.google.ios.youtube/20.03.02 (iPhone16,2; U; CPU iOS 18_2_1 like Mac OS X;)",
      "Apple", "iPhone16,2", "iOS", "18.2.1.22C161", "the iPhone app"},
-    {"VISIONOS", "1.02", "101", "Mozilla/5.0 (Macintosh; Intel Mac OS X 15_7_3) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15",
-     "Apple", "RealityDevice17,1", "visionOS", "26.5.23O471", "the Apple Vision Pro app"},
 };
 const char* kClientUA = kClients[0].ua;
 const char* kWebUA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36";
