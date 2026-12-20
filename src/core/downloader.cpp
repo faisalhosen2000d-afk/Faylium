@@ -659,8 +659,6 @@ DownloadResult Download::run() {
         // before in practice. Resuming works either way, which it never did until now.
         chunkCap = 8 * 1024 * 1024;
         maxConns = wantConns = 1;
-    } else if (urlSite(snap.url) == "googlevideo.com" || endsWith(urlSite(snap.url), ".googlevideo.com")) {
-        maxConns = wantConns = 1;
     } else if (wantsBoundedRange(urlSite(snap.pageUrl.empty() ? snap.url : snap.pageUrl), urlHost(snap.url))) {
         // Bilibili answers a named stretch and refuses "bytes=0-" with a 403, which is why its videos stopped at
         // "Connecting…". Measured against its own servers: 0-1048575 and 0-8388607 come back 206, a stretch from
