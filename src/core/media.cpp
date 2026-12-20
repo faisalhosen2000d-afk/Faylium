@@ -1174,7 +1174,7 @@ void pageRenew(DownloadContext& c, const std::string& url, const Task& main, int
 void youtubeStream(DownloadContext& c, const std::string& url, const Task& main, bool fresh, std::function<void(const std::string&)> onNewUrl) {
     std::string host = urlSite(url);
     if (host != "googlevideo.com" && !endsWith(host, ".googlevideo.com")) return;
-    c.maxRequest = 0;
+    c.maxRequest = 10 * 1024 * 1024;
     int64_t clen = youtube::clenOf(url);
     if (fresh && clen > 0) c.knownTotal = clen;
     std::string id = youtube::videoId(main.url);
@@ -1188,7 +1188,7 @@ void youtubeStream(DownloadContext& c, const std::string& url, const Task& main,
     c.urlNow = [cur, mu] { std::lock_guard<std::mutex> g(*mu); return *cur; };
     c.renew = [cur, renewedAt, mu, id, itag, cookies, onNewUrl]() -> int {
         std::lock_guard<std::mutex> g(*mu);
-        if (*renewedAt && nowMs() - *renewedAt < 60000) return 2;   // another connection just got a new address: use it
+        if (*renewedAt && nowMs() - *renewedAt < 10000) return 2;   // another connection just got a new address: use it
         std::string n = youtube::freshUrl(id, itag, cookies);
         if (n.empty()) return 0;
         *renewedAt = nowMs();
