@@ -1270,7 +1270,7 @@ DownloadResult streamPart(DownloadContext& ctx, int index, const std::string& ur
         sub.dir = old ? main.dir : partsFolder();
         sub.fileName = old ? stem(main.fileName) + tail : (main.id.empty() ? std::string("video") : main.id) + tail;
     }
-    sub.connections = main.connections;
+    sub.connections = index == 1 ? std::min(main.connections, 4) : main.connections;
     sub.limitKBps = main.limitKBps;
     if (sub.state == State::Complete && fileExists(sub.path())) { base += std::max<int64_t>(0, sub.total); return DownloadResult::Done; }
     std::mutex subMu;
@@ -1295,6 +1295,7 @@ DownloadResult streamPart(DownloadContext& ctx, int index, const std::string& ur
             k.done = b0 + s.done;
             k.speed = s.speed;
             k.activeConnections = s.activeConnections;
+            if (!s.serverIp.empty()) k.serverIp = s.serverIp;
             if (k.total > 0 && k.total < k.done) k.total = -1;
             k.eta = s.speed > 1 && k.total > 0 && k.total > k.done ? static_cast<int64_t>((k.total - k.done) / s.speed) : -1;
             k.status = s.done > 0 ? (index == 0 ? "Receiving data…" : "Receiving the sound…") : "Connecting…";
