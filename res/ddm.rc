@@ -1,3 +1,4 @@
+#include "../src/common/version.hpp"
 #include <windows.h>
 1 ICON "ddm.ico"
 1 RT_MANIFEST "ddm.manifest"
@@ -7,8 +8,8 @@ CACERT RCDATA "cacert.crt"
 // finds nothing and the tool reports that the remover is missing from this copy of DDM.
 DDMBGNET RCDATA "u2netp.ddmn"
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION 1,0,0,0
-PRODUCTVERSION 1,0,0,0
+FILEVERSION DDM_VERSION_WIN
+PRODUCTVERSION DDM_VERSION_WIN
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_APP
 BEGIN
@@ -18,12 +19,12 @@ BEGIN
     BEGIN
       VALUE "CompanyName", "Faysal Hosen"
       VALUE "FileDescription", "Faylium Download Manager"
-      VALUE "FileVersion", "1.0.0"
+      VALUE "FileVersion", DDM_VERSION
       VALUE "InternalName", "Faylium"
       VALUE "LegalCopyright", "(c) 2026 Faysal Hosen"
       VALUE "OriginalFilename", "Faylium.exe"
       VALUE "ProductName", "Faylium Download Manager"
-      VALUE "ProductVersion", "1.0.0"
+      VALUE "ProductVersion", DDM_VERSION
     END
   END
   BLOCK "VarFileInfo"
