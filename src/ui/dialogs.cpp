@@ -924,7 +924,7 @@ public:
         RECT r = client();
         int pad = S(18), col = S(172), lw = S(78), fh = S(30), gap = S(10);
         int right = r.right - pad - col - S(18);
-        int x = pad, y = S(16);
+        int x = pad + S(4), y = S(16);
         int fx = x + lw + gap, fw = right - fx;
         lUrl.move(x, y, lw, fh); url.move(fx, y, fw, fh); y += fh + gap;
         if (isVideo()) { lQual.move(x, y, lw, fh); quality.move(fx, y, fw, fh); y += fh + gap; }
@@ -947,7 +947,7 @@ public:
         }
         lDesc.move(x, y + S(4), lw, S(20)); desc.move(fx, y, fw, S(52));
         int cx = r.right - pad - col;
-        int ty = S(16) + S(104) + S(44);
+        int ty = std::max(S(16) + S(104) + S(58), r.bottom - S(56) - S(122));
         start.move(cx, ty, col, S(38)); ty += S(38) + S(8);
         later.move(cx, ty, col, S(34)); ty += S(34) + S(8);
         cancel.move(cx, ty, col, S(34));
@@ -995,11 +995,11 @@ public:
         fillRound(dc, tile, Sf(9), P.tile);
         if (thumb) {
             drawImageCover(dc, tile, thumb, Sf(9), "", "");   // clean thumbnail without overlay text
-            RECT infoBg{tile.left, tile.bottom + S(6), tile.right, tile.bottom + S(36)};
+            RECT infoBg{tile.left, tile.bottom + S(8), tile.right, tile.bottom + S(50)};
             fillRound(dc, infoBg, Sf(7), blend(cardBg, P.tile, isDark() ? 0.45f : 0.55f));
-            RECT st{infoBg.left + S(6), infoBg.top + S(1), infoBg.right - S(6), infoBg.top + S(17)};
+            RECT st{infoBg.left + S(6), infoBg.top + S(3), infoBg.right - S(6), infoBg.top + S(23)};
             text(dc, sizeText, st, P.text, fontBold(), DT_CENTER | DT_END_ELLIPSIS);
-            RECT tt{infoBg.left + S(6), infoBg.top + S(16), infoBg.right - S(6), infoBg.bottom - S(1)};
+            RECT tt{infoBg.left + S(6), infoBg.top + S(22), infoBg.right - S(6), infoBg.bottom - S(3)};
             text(dc, typeText, tt, P.muted, fontSmall(), DT_CENTER | DT_END_ELLIPSIS);
         } else {
         Task fake;
