@@ -61,9 +61,12 @@ FunctionEnd
 
 Section "DDM" SecMain
   ; a running DDM lets go of its files (unfinished downloads carry on where they were when it starts again)
-  nsExec::Exec 'taskkill /IM Faylium.exe /F'
-  nsExec::Exec 'taskkill /IM fayliumhost.exe /F'
-  Sleep 800
+  nsExec::Exec 'taskkill /IM Faylium.exe /F /T'
+  nsExec::Exec 'taskkill /IM fayliumhost.exe /F /T'
+  Sleep 1500
+  nsExec::Exec 'taskkill /IM Faylium.exe /F /T'
+  nsExec::Exec 'taskkill /IM fayliumhost.exe /F /T'
+  Sleep 1000
   ; an older DDM installed in another folder: its program files go (one DDM on this PC, one entry in Apps). Its
   ; data stays: a portable copy (portable.txt, or its own data folder) is never touched.
   ReadRegStr $0 HKCU "${UNINST}" "InstallLocation"
@@ -157,9 +160,12 @@ Function un.onInit
 FunctionEnd
 
 Section "Uninstall"
-  nsExec::Exec 'taskkill /IM Faylium.exe /F'
-  nsExec::Exec 'taskkill /IM fayliumhost.exe /F'
-  Sleep 800
+  nsExec::Exec 'taskkill /IM Faylium.exe /F /T'
+  nsExec::Exec 'taskkill /IM fayliumhost.exe /F /T'
+  Sleep 1500
+  nsExec::Exec 'taskkill /IM Faylium.exe /F /T'
+  nsExec::Exec 'taskkill /IM fayliumhost.exe /F /T'
+  Sleep 1000
   ; 1. what DDM downloaded (only when you say so; to the Recycle Bin, so it can still be restored)
   MessageBox MB_YESNO|MB_ICONEXCLAMATION|MB_DEFBUTTON2 "Also remove the files you downloaded with DDM?$\r$\n$\r$\nEvery file in DDM's download list (and what unfinished downloads had received) is moved to the Recycle Bin. Choose No to keep your files." /SD IDNO IDNO keepfiles
     nsExec::Exec '"$INSTDIR\Faylium.exe" /purge-downloads'
