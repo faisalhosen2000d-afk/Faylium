@@ -947,7 +947,7 @@ public:
         }
         lDesc.move(x, y + S(4), lw, S(20)); desc.move(fx, y, fw, S(52));
         int cx = r.right - pad - col;
-        int ty = S(16) + S(104) + S(8);
+        int ty = S(16) + S(104) + S(44);
         start.move(cx, ty, col, S(38)); ty += S(38) + S(8);
         later.move(cx, ty, col, S(34)); ty += S(34) + S(8);
         cancel.move(cx, ty, col, S(34));
@@ -972,19 +972,19 @@ public:
     }
 
     void paintBackground(HDC dc, RECT r) override {
-        fill(dc, r, isDark() ? blend(P.win, RGB(0, 0, 0), 0.14f) : blend(P.win, P.tile, 0.35f));
+        fill(dc, r, isDark() ? blend(P.win, RGB(0, 0, 0), 0.16f) : blend(P.win, P.tile, 0.58f));
         int pad = S(18), col = S(172);
-        COLORREF cardBg = isDark() ? blend(P.win, P.tile, 0.60f) : P.win;
-        COLORREF cardLine = blend(P.line, P.text, isDark() ? 0.08f : 0.04f);
+        COLORREF cardBg = isDark() ? blend(P.win, P.tile, 0.62f) : P.win;
+        COLORREF cardLine = blend(P.line, P.text, isDark() ? 0.12f : 0.08f);
 
         // modern card behind left form inputs
-        RECT formCard{pad - S(8), S(8), r.right - pad - col - S(8), r.bottom - S(48)};
+        RECT formCard{pad - S(10), S(8), r.right - pad - col - S(12), r.bottom - S(48)};
         fillRound(dc, formCard, Sf(12), cardLine);
         RECT formIn = formCard; InflateRect(&formIn, -1, -1);
         fillRound(dc, formIn, Sf(11), cardBg);
 
         // modern card behind right preview & action buttons
-        RECT sideCard{r.right - pad - col - S(4), S(8), r.right - pad + S(8), r.bottom - S(48)};
+        RECT sideCard{r.right - pad - col - S(6), S(8), r.right - pad + S(8), r.bottom - S(48)};
         fillRound(dc, sideCard, Sf(12), cardLine);
         RECT sideIn = sideCard; InflateRect(&sideIn, -1, -1);
         fillRound(dc, sideIn, Sf(11), cardBg);
@@ -993,8 +993,15 @@ public:
         RECT tileFrame = tile; InflateRect(&tileFrame, 1, 1);
         fillRound(dc, tileFrame, Sf(10), cardLine);
         fillRound(dc, tile, Sf(9), P.tile);
-        if (thumb) drawImageCover(dc, tile, thumb, Sf(9), sizeText, typeText);   // the video's own picture
-        else {
+        if (thumb) {
+            drawImageCover(dc, tile, thumb, Sf(9), "", "");   // clean thumbnail without overlay text
+            RECT infoBg{tile.left, tile.bottom + S(6), tile.right, tile.bottom + S(36)};
+            fillRound(dc, infoBg, Sf(7), blend(cardBg, P.tile, isDark() ? 0.45f : 0.55f));
+            RECT st{infoBg.left + S(6), infoBg.top + S(1), infoBg.right - S(6), infoBg.top + S(17)};
+            text(dc, sizeText, st, P.text, fontBold(), DT_CENTER | DT_END_ELLIPSIS);
+            RECT tt{infoBg.left + S(6), infoBg.top + S(16), infoBg.right - S(6), infoBg.bottom - S(1)};
+            text(dc, typeText, tt, P.muted, fontSmall(), DT_CENTER | DT_END_ELLIPSIS);
+        } else {
         Task fake;
         fake.fileName = fileName;
         fake.category = catKey();
