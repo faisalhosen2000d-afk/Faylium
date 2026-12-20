@@ -1125,12 +1125,14 @@ void showPrompt(const LinkRequest& r) {
     if (!p->createDialog(App::get().mainHwnd(), r.kind == "video" ? "Download Video" : (r.kind == "torrent" ? "Download Torrent" : "Download File Info"), S(640), S(352) + (r.kind == "video" ? S(40) : 0), true, true)) { delete p; return; }
     // – button: it has its own taskbar button, so it minimizes to the taskbar (an owned window would park in a screen corner)
     SetWindowLongPtrW(p->hwnd(), GWL_EXSTYLE, GetWindowLongPtrW(p->hwnd(), GWL_EXSTYLE) | WS_EX_APPWINDOW);
+    SetWindowPos(p->hwnd(), nullptr, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
     p->build();
-    ShowWindow(p->hwnd(), SW_SHOW);
     if (r.source == "browser") {   // on top of the browser, without stealing focus forever
-        SetWindowPos(p->hwnd(), HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);
-        SetWindowPos(p->hwnd(), HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);
+        SetWindowPos(p->hwnd(), HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+        SetWindowPos(p->hwnd(), HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
     }
+    ShowWindow(p->hwnd(), SW_SHOW);
+    UpdateWindow(p->hwnd());
     SetForegroundWindow(p->hwnd());
     // self-deleting: the window owns the object
     struct Deleter { static LRESULT CALLBACK sub(HWND hw, UINT m, WPARAM w, LPARAM l, UINT_PTR, DWORD_PTR ref) {
