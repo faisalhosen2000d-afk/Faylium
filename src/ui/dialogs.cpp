@@ -1901,7 +1901,7 @@ public:
         COLORREF a1 = V.accent, a2 = lookFor ? RGB(56, 189, 248) : RGB(14, 165, 233);
         if (t.state == State::Error) { a1 = RGB(220, 38, 38); a2 = RGB(248, 113, 113); }
         else if (paused() || t.state == State::Queued) { a1 = RGB(234, 140, 8); a2 = RGB(251, 191, 36); }
-        progressBar(dc, bar, t.total > 0 ? t.progress() : 0, V.track, a1, a2, Sf(11), phase, running && t.total > 0);
+        progressBar(dc, bar, t.total > 0 ? t.progress() : 0, V.track, a1, a2, Sf(11), phase, false);
         if (t.total > 0) {   // the percentage on the bar
             char pb[16];
             snprintf(pb, sizeof pb, "%.1f%%", t.progress() * 100);
