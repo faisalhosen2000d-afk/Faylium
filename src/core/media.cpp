@@ -1,4 +1,4 @@
-﻿#include "media.hpp"
+#include "media.hpp"
 #include "engines.hpp"
 #include "sites.hpp"
 #include "streams.hpp"
@@ -1174,7 +1174,7 @@ void pageRenew(DownloadContext& c, const std::string& url, const Task& main, int
 void youtubeStream(DownloadContext& c, const std::string& url, const Task& main, bool fresh, std::function<void(const std::string&)> onNewUrl) {
     std::string host = urlSite(url);
     if (host != "googlevideo.com" && !endsWith(host, ".googlevideo.com")) return;
-    c.maxRequest = 2LL * 1024 * 1024;
+    c.maxRequest = 0;
     int64_t clen = youtube::clenOf(url);
     if (fresh && clen > 0) c.knownTotal = clen;
     std::string id = youtube::videoId(main.url);
