@@ -756,7 +756,13 @@ void MainWindow::installReadyUpdate() {
     std::wstring wdir = W(dirName(path));
     for (auto& ch : wdir) if (ch == L'/') ch = L'\\';
     DeleteFileW((wpath + L":Zone.Identifier").c_str());
-    INT_PTR rc = reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L"open", wpath.c_str(), L"/S", wdir.c_str(), SW_SHOWNORMAL));
+    INT_PTR rc = 0;
+for (int attempt = 0; attempt < 6; ++attempt) {
+    rc = reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L"open", wpath.c_str(), L"/S", wdir.c_str(), SW_SHOWNORMAL));
+    if (rc > 32) break;
+    if (rc == 26 || rc == 5 || GetLastError() == 32) { Sleep(1000); continue; }
+    break;
+}
     if (rc <= 32) rc = reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L"runas", wpath.c_str(), L"/S", wdir.c_str(), SW_SHOWNORMAL));
     if (rc > 32) App::get().quit();
     else logLine("update: auto ShellExecuteW failed rc=" + std::to_string(rc) + " gle=" + std::to_string(GetLastError()));
@@ -1585,7 +1591,13 @@ LRESULT MainWindow::proc(UINT m, WPARAM w, LPARAM l) {
                 std::wstring wdir = W(dirName(*path));
                 for (auto& ch : wdir) if (ch == L'/') ch = L'\\';
                 DeleteFileW((wpath + L":Zone.Identifier").c_str());
-                INT_PTR rc = reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L"open", wpath.c_str(), L"/S", wdir.c_str(), SW_SHOWNORMAL));
+                INT_PTR rc = 0;
+for (int attempt = 0; attempt < 6; ++attempt) {
+    rc = reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L"open", wpath.c_str(), L"/S", wdir.c_str(), SW_SHOWNORMAL));
+    if (rc > 32) break;
+    if (rc == 26 || rc == 5 || GetLastError() == 32) { Sleep(1000); continue; }
+    break;
+}
                 if (rc <= 32) rc = reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L"runas", wpath.c_str(), L"/S", wdir.c_str(), SW_SHOWNORMAL));
                 if (rc > 32) App::get().quit();
                 else {
