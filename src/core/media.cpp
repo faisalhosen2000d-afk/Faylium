@@ -1270,7 +1270,7 @@ DownloadResult streamPart(DownloadContext& ctx, int index, const std::string& ur
         sub.dir = old ? main.dir : partsFolder();
         sub.fileName = old ? stem(main.fileName) + tail : (main.id.empty() ? std::string("video") : main.id) + tail;
     }
-    sub.connections = index == 1 ? std::min(main.connections, 4) : main.connections;
+    sub.connections = index == 1 ? std::min(main.connections, 4) : std::min(main.connections, 8);
     sub.limitKBps = main.limitKBps;
     if (sub.state == State::Complete && fileExists(sub.path())) { base += std::max<int64_t>(0, sub.total); return DownloadResult::Done; }
     std::mutex subMu;
