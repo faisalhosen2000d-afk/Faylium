@@ -972,11 +972,28 @@ public:
     }
 
     void paintBackground(HDC dc, RECT r) override {
-        fill(dc, r, P.win);
+        fill(dc, r, isDark() ? blend(P.win, RGB(0, 0, 0), 0.14f) : blend(P.win, P.tile, 0.35f));
         int pad = S(18), col = S(172);
+        COLORREF cardBg = isDark() ? blend(P.win, P.tile, 0.60f) : P.win;
+        COLORREF cardLine = blend(P.line, P.text, isDark() ? 0.08f : 0.04f);
+
+        // modern card behind left form inputs
+        RECT formCard{pad - S(8), S(8), r.right - pad - col - S(8), r.bottom - S(48)};
+        fillRound(dc, formCard, Sf(12), cardLine);
+        RECT formIn = formCard; InflateRect(&formIn, -1, -1);
+        fillRound(dc, formIn, Sf(11), cardBg);
+
+        // modern card behind right preview & action buttons
+        RECT sideCard{r.right - pad - col - S(4), S(8), r.right - pad + S(8), r.bottom - S(48)};
+        fillRound(dc, sideCard, Sf(12), cardLine);
+        RECT sideIn = sideCard; InflateRect(&sideIn, -1, -1);
+        fillRound(dc, sideIn, Sf(11), cardBg);
+
         RECT tile{r.right - pad - col, S(16), r.right - pad, S(16) + S(104)};
-        fillRound(dc, tile, Sf(8), P.tile);
-        if (thumb) drawImageCover(dc, tile, thumb, Sf(8), sizeText, typeText);   // the video's own picture
+        RECT tileFrame = tile; InflateRect(&tileFrame, 1, 1);
+        fillRound(dc, tileFrame, Sf(10), cardLine);
+        fillRound(dc, tile, Sf(9), P.tile);
+        if (thumb) drawImageCover(dc, tile, thumb, Sf(9), sizeText, typeText);   // the video's own picture
         else {
         Task fake;
         fake.fileName = fileName;
