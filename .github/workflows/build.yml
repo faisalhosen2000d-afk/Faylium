@@ -3,7 +3,11 @@ name: Build Faylium
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -109,6 +113,27 @@ jobs:
           chmod +x build.sh extension/build.sh
           ./build.sh
 
+      - name: Build NSIS installer and update.json
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          set -e
+          VER="${GITHUB_REF_NAME#v}"
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          makensis -DVER="$VER" installer/installer.nsi
+          SETUP="out/DDM-Setup-${VER}.exe"
+          SHA=$(sha256sum "$SETUP" | awk '{print $1}')
+          REPO="${GITHUB_REPOSITORY}"
+          cat > out/update.json <<EOF
+          {
+            "version": "${VER}",
+            "url": "https://github.com/${REPO}/releases/tag/${GITHUB_REF_NAME}",
+            "setup": "https://github.com/${REPO}/releases/download/${GITHUB_REF_NAME}/DDM-Setup-${VER}.exe",
+            "sha256": "${SHA}",
+            "notes": "Faylium ${VER}"
+          }
+          EOF
+          cat out/update.json
+
       - name: Upload built files
         uses: actions/upload-artifact@v4
         with:
@@ -116,3 +141,12 @@ jobs:
           path: |
             out/*
           if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/DDM-Setup-${{ env.VER }}.exe
+            out/update.json
+          generate_release_notes: true
