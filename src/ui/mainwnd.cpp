@@ -751,7 +751,15 @@ void MainWindow::installReadyUpdate() {
     logLine("update: installing " + path + " by itself");
     if (!IsWindowVisible(h)) writeFileAtomic(joinPath(dataDir(), "start-in-tray.txt"), "1");   // it comes back the way it was: in the tray
     // quietly: the installer replaces DDM and starts it again (in the tray when it was there)
-    if (reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L"open", W(path).c_str(), L"/S", nullptr, SW_SHOWNORMAL)) > 32) App::get().quit();
+    std::wstring wpath = W(path);
+    for (auto& ch : wpath) if (ch == L'/') ch = L'\\';
+    std::wstring wdir = W(dirName(path));
+    for (auto& ch : wdir) if (ch == L'/') ch = L'\\';
+    DeleteFileW((wpath + L":Zone.Identifier").c_str());
+    INT_PTR rc = reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L"open", wpath.c_str(), L"/S", wdir.c_str(), SW_SHOWNORMAL));
+    if (rc <= 32) rc = reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L"runas", wpath.c_str(), L"/S", wdir.c_str(), SW_SHOWNORMAL));
+    if (rc > 32) App::get().quit();
+    else logLine("update: auto ShellExecuteW failed rc=" + std::to_string(rc) + " gle=" + std::to_string(GetLastError()));
 }
 
 // ---------------------------------------------------------------- your own categories
