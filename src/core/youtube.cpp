@@ -326,7 +326,7 @@ bool read(const std::string& url, const std::string& cookies, Video& out, std::f
         if (!askPlayer(kClients[ci], out.id, visitor, cookies, pr, err)) { if (out.error.empty()) out.error = err; continue; }
         const Json& ps0 = pr["playabilityStatus"];
         st = ps0["status"].str();
-        if (st == "OK") { answered = true; if (ci) logLine("youtube: answered when asked as " + std::string(kClients[ci].what)); break; }
+        if (st == "OK") { answered = true; out.userAgent = kClients[ci].ua; if (ci) logLine("youtube: answered when asked as " + std::string(kClients[ci].what)); break; }
         std::string reason = ps0["reason"].str();
         out.error = friendlyReason(st, reason);
         // An age check is the person's own to answer. Asking a different way until it stops being asked is
@@ -346,7 +346,7 @@ bool read(const std::string& url, const std::string& cookies, Video& out, std::f
                 if (!askPlayer(kClients[ci], out.id, visitor, cookies, pr, err)) { if (out.error.empty()) out.error = err; continue; }
                 const Json& ps1 = pr["playabilityStatus"];
                 st = ps1["status"].str();
-                if (st == "OK") { answered = true; logLine("youtube: answered once the page's visitor id was used"); break; }
+                if (st == "OK") { answered = true; out.userAgent = kClients[ci].ua; logLine("youtube: answered once the page's visitor id was used"); break; }
                 std::string reason = ps1["reason"].str();
                 out.error = friendlyReason(st, reason);
                 if (lower(reason).find("age") != std::string::npos || lower(reason).find("confirm your age") != std::string::npos) break;
