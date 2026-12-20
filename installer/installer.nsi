@@ -61,8 +61,8 @@ FunctionEnd
 
 Section "DDM" SecMain
   ; a running DDM lets go of its files (unfinished downloads carry on where they were when it starts again)
-  nsExec::Exec 'taskkill /IM DDM.exe /F'
-  nsExec::Exec 'taskkill /IM ddmhost.exe /F'
+  nsExec::Exec 'taskkill /IM Faylium.exe /F'
+  nsExec::Exec 'taskkill /IM fayliumhost.exe /F'
   Sleep 800
   ; an older DDM installed in another folder: its program files go (one DDM on this PC, one entry in Apps). Its
   ; data stays: a portable copy (portable.txt, or its own data folder) is never touched.
@@ -97,10 +97,10 @@ Section "DDM" SecMain
   Delete "$INSTDIR\DDM-User-Guide.html"
   Delete "$INSTDIR\Fonts-License.txt"
   RMDir /r "$INSTDIR\extension"
-  File "..\out\DDM.exe"
-  File "..\out\ddmhost.exe"
-  File "..\out\ffmpeg.exe"
-  File "..\out\sites.json"
+  File "..\out\Faylium.exe"
+  File "..\out\fayliumhost.exe"
+  File /nonfatal "..\out\ffmpeg.exe"
+  File /nonfatal "..\out\sites.json"
   ; the two signatures are shipped with an official build and missing from one somebody built themselves; DDM
   ; checks every signature it does have and falls back to its built-in rules when sites.json has none
   File /nonfatal "..\out\sites.json.sig"
@@ -157,8 +157,8 @@ Function un.onInit
 FunctionEnd
 
 Section "Uninstall"
-  nsExec::Exec 'taskkill /IM DDM.exe /F'
-  nsExec::Exec 'taskkill /IM ddmhost.exe /F'
+  nsExec::Exec 'taskkill /IM Faylium.exe /F'
+  nsExec::Exec 'taskkill /IM fayliumhost.exe /F'
   Sleep 800
   ; 1. what DDM downloaded (only when you say so; to the Recycle Bin, so it can still be restored)
   MessageBox MB_YESNO|MB_ICONEXCLAMATION|MB_DEFBUTTON2 "Also remove the files you downloaded with DDM?$\r$\n$\r$\nEvery file in DDM's download list (and what unfinished downloads had received) is moved to the Recycle Bin. Choose No to keep your files." /SD IDNO IDNO keepfiles
