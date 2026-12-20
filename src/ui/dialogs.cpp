@@ -947,7 +947,7 @@ public:
         }
         lDesc.move(x, y + S(4), lw, S(20)); desc.move(fx, y, fw, S(52));
         int cx = r.right - pad - col;
-        int ty = std::max(S(16) + S(104) + S(58), r.bottom - S(56) - S(122));
+        int ty = std::max<int>(S(16) + S(104) + S(58), static_cast<int>(r.bottom) - S(56) - S(122));
         start.move(cx, ty, col, S(38)); ty += S(38) + S(8);
         later.move(cx, ty, col, S(34)); ty += S(34) + S(8);
         cancel.move(cx, ty, col, S(34));
