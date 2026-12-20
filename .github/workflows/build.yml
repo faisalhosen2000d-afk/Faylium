@@ -120,14 +120,14 @@ jobs:
           VER="${GITHUB_REF_NAME#v}"
           echo "VER=$VER" >> "$GITHUB_ENV"
           makensis -DVER="$VER" installer/installer.nsi
-          SETUP="out/DDM-Setup-${VER}.exe"
+          SETUP="out/Faylium-Setup-${VER}.exe"
           SHA=$(sha256sum "$SETUP" | awk '{print $1}')
           REPO="${GITHUB_REPOSITORY}"
           cat > out/update.json <<EOF
           {
             "version": "${VER}",
             "url": "https://github.com/${REPO}/releases/tag/${GITHUB_REF_NAME}",
-            "setup": "https://github.com/${REPO}/releases/download/${GITHUB_REF_NAME}/DDM-Setup-${VER}.exe",
+            "setup": "https://github.com/${REPO}/releases/download/${GITHUB_REF_NAME}/Faylium-Setup-${VER}.exe",
             "sha256": "${SHA}",
             "notes": "Faylium ${VER}"
           }
@@ -147,6 +147,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            out/DDM-Setup-${{ env.VER }}.exe
+            out/Faylium-Setup-${{ env.VER }}.exe
             out/update.json
           generate_release_notes: true

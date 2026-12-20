@@ -5,7 +5,7 @@ SetCompressor /SOLID lzma
 !include "LogicLib.nsh"
 !include "WinVer.nsh"
 
-!define APP "DDM"
+!define APP "Faylium"
 !define FULL "Faylium Download Manager"
 !ifndef VER
   !define VER "4.5.6"
@@ -14,7 +14,7 @@ SetCompressor /SOLID lzma
 !define UNINST "Software\Microsoft\Windows\CurrentVersion\Uninstall\DDM"
 
 Name "${FULL}"
-OutFile "..\out\DDM-Setup-${VER}.exe"
+OutFile "..\out\Faylium-Setup-${VER}.exe"
 InstallDir "$LOCALAPPDATA\Programs\DDM"
 InstallDirRegKey HKCU "Software\FaysalHosen\Faylium" "InstallDir"
 RequestExecutionLevel user
@@ -31,10 +31,10 @@ VIAddVersionKey "LegalCopyright" "© 2026 ${ORG}"
 !define MUI_ICON "..\res\ddm.ico"
 !define MUI_UNICON "..\res\ddm.ico"
 !define MUI_ABORTWARNING
-!define MUI_WELCOMEPAGE_TITLE "Welcome to DDM ${VER}"
+!define MUI_WELCOMEPAGE_TITLE "Welcome to Faylium ${VER}"
 !define MUI_WELCOMEPAGE_TEXT "Faylium Download Manager: fast downloads with up to 32 connections, videos from the sites you watch, torrents and MEGA, with a check of every link and file for your safety.$\r$\n$\r$\nDDM starts with Windows in the tray and uses very little memory. After setup, it shows you how to add it to your browsers.$\r$\n$\r$\nClick Next to continue."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\Faylium.exe"
-!define MUI_FINISHPAGE_RUN_TEXT "Start DDM"
+!define MUI_FINISHPAGE_RUN_TEXT "Start Faylium"
 !define MUI_FINISHPAGE_LINK "github.com/faisalhosen2000d-afk/Faylium"
 !define MUI_FINISHPAGE_LINK_LOCATION "https://github.com/faisalhosen2000d-afk/Faylium"
 
@@ -84,7 +84,7 @@ Section "DDM" SecMain
     Delete "$0\DDMHost.exe.config"
     Delete "$0\engine.dll"
     RMDir /r "$0\extension"
-    Delete "$0\Uninstall DDM.exe"
+    Delete "$0\Uninstall Faylium.exe"
     RMDir "$0"
   ${EndIf}
   SetOutPath "$INSTDIR"
@@ -111,11 +111,11 @@ Section "DDM" SecMain
   SetOutPath "$INSTDIR\extension\chromium"
   File "..\out\extension\chromium\*.*"
   SetOutPath "$INSTDIR"
-  WriteUninstaller "$INSTDIR\Uninstall DDM.exe"
+  WriteUninstaller "$INSTDIR\Uninstall Faylium.exe"
 
   CreateShortCut "$SMPROGRAMS\Faylium Download Manager.lnk" "$INSTDIR\Faylium.exe" "" "$INSTDIR\Faylium.exe" 0
   CreateShortCut "$DESKTOP\DDM.lnk" "$INSTDIR\Faylium.exe" "" "$INSTDIR\Faylium.exe" 0
-  ; starts with Windows, quietly in the tray (Options → General → Start DDM with Windows turns it off)
+  ; starts with Windows, quietly in the tray (Options → General → Start Faylium with Windows turns it off)
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "DDM" '"$INSTDIR\Faylium.exe" /tray'
   WriteRegStr HKCU "Software\FaysalHosen\Faylium" "InstallDir" "$INSTDIR"
   ; .torrent files can open in DDM (Explorer's "Open with")
@@ -144,8 +144,8 @@ Section "DDM" SecMain
   WriteRegStr HKCU "${UNINST}" "Contact" "admin@github.com/faisalhosen2000d-afk/Faylium"
   WriteRegStr HKCU "${UNINST}" "DisplayIcon" "$INSTDIR\Faylium.exe,0"
   WriteRegStr HKCU "${UNINST}" "InstallLocation" "$INSTDIR"
-  WriteRegStr HKCU "${UNINST}" "UninstallString" '"$INSTDIR\Uninstall DDM.exe"'
-  WriteRegStr HKCU "${UNINST}" "QuietUninstallString" '"$INSTDIR\Uninstall DDM.exe" /S'
+  WriteRegStr HKCU "${UNINST}" "UninstallString" '"$INSTDIR\Uninstall Faylium.exe"'
+  WriteRegStr HKCU "${UNINST}" "QuietUninstallString" '"$INSTDIR\Uninstall Faylium.exe" /S'
   WriteRegDWORD HKCU "${UNINST}" "EstimatedSize" 9000
   WriteRegDWORD HKCU "${UNINST}" "NoModify" 1
   WriteRegDWORD HKCU "${UNINST}" "NoRepair" 1
@@ -191,7 +191,7 @@ Section "Uninstall"
   Delete "$INSTDIR\portable.txt"
   RMDir /r "$INSTDIR\extension"
   RMDir /r "$INSTDIR\data"
-  Delete "$INSTDIR\Uninstall DDM.exe"
+  Delete "$INSTDIR\Uninstall Faylium.exe"
   RMDir "$INSTDIR"
   ; 3. everything DDM kept for itself (asked, with a warning about the vault)
   IfFileExists "$LOCALAPPDATA\DDM\native\vault\*.*" 0 novault
